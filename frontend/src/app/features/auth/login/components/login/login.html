@@ -16,7 +16,7 @@
           type="email"
           formControlName="email"
           placeholder="لطفا ایمیل خود را وارد کنید"
-          autocomplete="off"
+          
         >
         @if(isFieldInvalid('email')){
             @if(loginForm.get('email')?.hasError('required')){

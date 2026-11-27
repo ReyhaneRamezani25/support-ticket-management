@@ -1,6 +1,7 @@
 import { Component,inject } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { Auth } from '../../../services/auth';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-login',
   imports: [ReactiveFormsModule],
@@ -10,6 +11,7 @@ import { Auth } from '../../../services/auth';
 export class Login {
   private _formBuilder = inject(FormBuilder);
   private _auth = inject(Auth);
+  private _router = inject(Router);
   errorMessage = '';
   loginForm = this._formBuilder.nonNullable.group({
     email: ['',[Validators.required,Validators.email]],
@@ -26,8 +28,7 @@ export class Login {
     this._auth.login(loginData).subscribe({
       next:(response)=>{
         console.log('Login successful!');
-        console.log('User:', response.user);
-        console.log('Token:', response.access_token);
+        this._router.navigate(['/dashboard']);
 
         sessionStorage.setItem('access_token', response.access_token);
          sessionStorage.setItem(
