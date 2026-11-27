@@ -1,0 +1,55 @@
+
+<div class="login-page">
+
+  <div class="login-container">
+
+    <div class="login-header">
+      <img src="/assets/users.png" alt="Users">
+      <h2>ورود به سیستم</h2>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <div class="input-group">
+        <img src="/assets/email.png" alt="Email">
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="لطفا ایمیل خود را وارد کنید"
+          autocomplete="off"
+        >
+        @if(isFieldInvalid('email')){
+            @if(loginForm.get('email')?.hasError('required')){
+                <small>ایمیل وارد نشده است!</small>
+            }
+            @if (loginForm.get('email')?.hasError('email')) {
+                <small>فرمت ایمیل صحیح نیست!</small>
+            }
+        }
+      </div>
+
+      <div class="input-group">
+        <img src="/assets/password.png" alt="Password">
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="لطفا رمز عبور خود را وارد کنید"
+          autocomplete="new-password"
+        >
+         @if(isFieldInvalid('password')){
+            @if(loginForm.get('password')?.hasError('required')){
+                <small>رمز عبور وارد نشده است!</small>
+            }
+        }
+      </div>
+      @if (errorMessage) {
+        <small class="server-error">{{ errorMessage }}</small>
+      }
+
+      <button type="submit" [disabled]="loginForm.invalid">ورود</button>
+
+    </form>
+
+  </div>
+
+</div>

@@ -1,0 +1,82 @@
+import { inject, Injectable } from '@angular/core';
+import { Observable,tap,catchError, throwError } from 'rxjs';
+import { HttpClientBase } from '../../../core/services/http-client-base';
+import { ILoginRequest, IAuthResponse } from '../../../shared/models/auth.models';
+import { IUser } from '../../../shared/models/user.model';
+
+
+@Injectable({
+  providedIn: 'root',
+})
+export class Auth {
+  private _api = inject(HttpClientBase);
+  currentUser: IUser | null = this.getStoredUser();
+
+  login(data:ILoginRequest):Observable<IAuthResponse>{
+    return this._api.post<IAuthResponse,ILoginRequest>('api/auth/login',data).pipe(
+      tap(response=>{
+        sessionStorage.setItem('access_token',response.access_token);
+        sessionStorage.setItem('user',JSON.stringify(response.user));
+        this.currentUser = response.user;
+      })
+    );
+  }
+
+  getToken():string|null{
+    return sessionStorage.getItem('access_token');
+  }
+
+  isAuthenticate(): boolean{
+    return !!this.getToken();
+  }
+
+  getCurrentUser():IUser | null{
+    return this.currentUser;
+  }
+
+  private getStoredUser(): IUser | null {
+
+    const user = sessionStorage.getItem('user');
+
+    if (!user) {
+      return null;
+    }
+
+    return JSON.parse(user) as IUser;
+  }
+
+  getMe(): Observable<IUser> {
+
+    return this._api.get<IUser>('api/auth/me').pipe(
+
+      tap(user => {
+
+        this.currentUser = user;
+
+        sessionStorage.setItem(
+          'user',
+          JSON.stringify(user)
+        );
+
+      }),
+
+      catchError(error => {
+
+         if (error.status === 401 || error.status === 403) {
+            this.logout();
+          }
+
+          return throwError(() => error);
+
+      })
+
+      );
+
+    }
+
+  logout():void{
+    sessionStorage.removeItem('access_token');
+    sessionStorage.removeItem('user');
+    this.currentUser = null;
+  }
+}

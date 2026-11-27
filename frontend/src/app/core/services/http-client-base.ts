@@ -1,0 +1,22 @@
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class HttpClientBase {
+  private _http = inject(HttpClient);
+  private baseUrl = 'http://127.0.0.1:8000';
+
+  get<T>(endPoint: string): Observable<T> {
+    return this._http.get<T>(`${this.baseUrl}/${endPoint}`);
+  }
+
+   post<TResponse, TBody>(endpoint: string,body: TBody): Observable<TResponse> {
+    return this._http.post<TResponse>(
+      `${this.baseUrl}/${endpoint}`,
+      body
+    );
+  }
+}
