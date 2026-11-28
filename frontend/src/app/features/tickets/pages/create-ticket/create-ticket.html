@@ -1,0 +1,54 @@
+<div class="create-ticket-container" dir="rtl">
+    <div class="create-ticket-header">
+        <h2>ایجاد تیکت جدید</h2>
+        <p>لطفا اطلاعات درخواست خود را وارد کنید</p>
+    </div>
+
+    <form [formGroup]="ticketForm">
+        <mat-form-field appearance="outline">
+            <mat-label>عنوان درخواست</mat-label>
+            <input matInput formControlName="title" placeholder="عنوان درخواست خود را وارد کنید">
+
+            @if(ticketForm.controls.title.hasError('required') && ticketForm.controls.title.touched){
+                <mat-error>وارد کردن عنوان الزامی است.</mat-error>
+            }
+            @else if(ticketForm.controls.title.hasError('whitespace') && ticketForm.controls.title.touched){
+                <mat-error>عنوان نمی‌تواند فقط شامل فاصله باشد.</mat-error>
+            }
+            @else if(ticketForm.controls.title.hasError('maxlength')){
+                <mat-error>عنوان حداکثر ۲۰۰ کاراکتر است.</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>توضیحات درخواست</mat-label>
+            <textarea matInput rows="6" formControlName="description" placeholder="مشکل یا درخواست خود را با جزئیات توضیح دهید..."></textarea>
+
+            @if(ticketForm.controls.description.hasError('required') && ticketForm.controls.description.touched){
+                <mat-error>وارد کردن توضیحات الزامی است.</mat-error>
+            }
+            @else if(ticketForm.controls.description.hasError('whitespace') && ticketForm.controls.description.touched){
+                <mat-error>توضیحات نمی‌تواند فقط شامل فاصله باشد.</mat-error>
+            }
+            @else if(ticketForm.controls.description.hasError('minlength')){
+                <mat-error>توضیحات باید حداقل ۱۰۰ کاراکتر باشد.</mat-error>
+            }
+            @else if(ticketForm.controls.description.hasError('maxlength')){
+                <mat-error>توضیحات حداکثر ۳۰۰ کاراکتر است.</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>اولویت درخواست</mat-label>
+            <mat-select formControlName="priority">
+                <mat-option value="Low">پایین</mat-option>
+                <mat-option value="Medium">متوسط</mat-option>
+                <mat-option value="High">بالا</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <button mat-flat-button type="button" [disabled]="ticketForm.invalid">
+            ثبت درخواست
+        </button>
+    </form>
+</div>

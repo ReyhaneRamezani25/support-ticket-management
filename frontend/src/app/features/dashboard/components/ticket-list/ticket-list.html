@@ -1,1 +1,15 @@
-<p>ticket-list works!</p>
+<div class="ticket-list-container">
+  @if (tickets.length > 0) {
+    <div class="ticket-grid">
+      @for (ticket of tickets; track ticket.id) {
+        <app-ticket-preview [ticket]="ticket"/>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <h3>تیکتی برای نمایش وجود ندارد.</h3>
+      <p>در حال حاضر درخواستی در این بخش ثبت نشده است.</p>
+    </div>
+  }
+</div>
+

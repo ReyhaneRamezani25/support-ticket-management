@@ -1,1 +1,30 @@
-<p>dashboard works!</p>
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h2>مدیریت و پیگیری تیکت ها</h2>
+        @if (currentUser?.role === 'employee') {
+            <button mat-flat-button class="create-ticket-btn" [routerLink]="['/tickets/create']">
+                <span class="plus-icon">+</span>
+                  ایجاد تیکت جدید
+            </button>
+            }
+    </div>
+    <app-ticket-filter [options]="filterOptions" [selectedValue]="selectedFilter" (filterChange)="onFiterChange($event)" >
+    </app-ticket-filter>
+    @if (isLoading) {
+        <p class="loading-message">
+            در حال دریافت تیکت‌ها...
+        </p>
+     }
+     @if (errorMessage) {
+        <p class="error-message">
+            {{ errorMessage }}
+        </p>
+     }
+     @if (!isLoading && !errorMessage) {
+        <app-ticket-list
+            [tickets]="filteredTickets">
+        </app-ticket-list>
+     }
+
+
+</div>

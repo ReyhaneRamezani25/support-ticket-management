@@ -1,0 +1,41 @@
+@if (ticket; as item) {
+  <mat-card class="ticket-preview-container">
+
+    <mat-card-content>
+
+      <div
+        class="ticket-status"
+        [class.status-open]="item.status === 'Open'"
+        [class.status-progress]="item.status === 'In Progress'"
+        [class.status-waiting]="item.status === 'Waiting for User'"
+        [class.status-resolved]="item.status === 'Resolved'"
+      >
+        {{ getStatusLabel(item.status) }}
+      </div>
+
+      <div class="ticket-title">
+        <h3>{{ item.title }}</h3>
+      </div>
+
+      <div class="ticket-preview-info">
+
+        <p><strong>اولویت:</strong>
+          <span
+            class="ticket-priority"
+            [class.priority-high]="item.priority === 'High'"
+            [class.priority-medium]="item.priority === 'Medium'"
+            [class.priority-low]="item.priority === 'Low'"
+          >
+            {{ getPriorityLabel(item.priority) }}
+          </span>
+        </p>
+
+        <p><strong>تاریخ ثبت:</strong>{{ item.created_at | persianShortDate }}</p>
+        <p><strong>آخرین بروزرسانی:</strong>{{ item.updated_at | persianShortDate }}</p>
+
+      </div>
+
+    </mat-card-content>
+
+  </mat-card>
+}

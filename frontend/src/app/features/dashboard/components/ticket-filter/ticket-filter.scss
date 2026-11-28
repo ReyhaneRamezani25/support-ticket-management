@@ -1,0 +1,48 @@
+
+.ticket-filter-container {
+  width: 100%;
+  margin: 10px 0;
+}
+
+.filter-options {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 5px 2px 12px;
+  justify-content: center;
+}
+
+.filter-btn {
+  flex-shrink: 0;
+  padding: 10px 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #555;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #faf3f7;
+    border-color: #c59aab;
+  }
+
+  &.active {
+    background-color: #871c51;
+    color: #fff;
+    border-color: #800080;
+    font-weight: 600;
+  }
+}
+
+.filter-options::-webkit-scrollbar {
+  height: 5px;
+}
+
+.filter-options::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 10px;
+}
