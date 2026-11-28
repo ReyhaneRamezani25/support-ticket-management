@@ -3,8 +3,12 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import Base, engine
+
 from app.models import User, Ticket
+from app.models.ticket_message import TicketMessage
+
 from app.routers.auth import router as auth_router
+from app.routers.tickets import router as tickets_router
 
 
 # Create database tables
@@ -34,6 +38,7 @@ app.add_middleware(
 
 # Register routers
 app.include_router(auth_router)
+app.include_router(tickets_router)
 
 
 # Home endpoint
@@ -45,7 +50,7 @@ def home():
     }
 
 
-# Health check endpoint
+# Health endpoint
 @app.get("/health")
 def health_check():
     return {

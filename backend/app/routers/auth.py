@@ -20,6 +20,12 @@ class LoginRequest(BaseModel):
     password: str
 
 
+# Change Password Request
+class ChangePasswordRequest(BaseModel):
+    current_password: str
+    new_password: str
+
+
 # User Information
 class UserInfo(BaseModel):
     id: int
@@ -83,4 +89,38 @@ def get_me(current_user: User = Depends(get_current_user)):
         "email": current_user.email,
         "role": current_user.role,
         "is_active": current_user.is_active
+    }
+
+
+# Change Password Endpoint
+@router.post("/change-password")
+def change_password(
+    data: ChangePasswordRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    # Check current password
+    if current_user.password != data.current_password:
+
+        raise HTTPException(
+            status_code=400,
+            detail="رمز عبور فعلی اشتباه است"
+        )
+
+    # Check new password
+    if data.current_password == data.new_password:
+
+        raise HTTPException(
+            status_code=400,
+            detail="رمز عبور جدید باید با رمز فعلی متفاوت باشد"
+        )
+
+    # Update password
+    current_user.password = data.new_password
+
+    db.commit()
+
+    return {
+        "message": "رمز عبور با موفقیت تغییر کرد"
     }

@@ -1,6 +1,6 @@
 <div class="header-container">
     <div class="profile">
-        <div class="profile-image">
+        <div class="profile-image" (click)="openProfileModal()">
             <img [src]="findSuitableprofile()" alt="Profile">
         </div>
         <label>{{ currentUser?.fullName}}</label>
@@ -12,3 +12,8 @@
         <p>تاریخ امروز : {{ today | persianDate}}</p>
     </div>
 </div>
+@if(showProfileModal) {
+    <app-profile-modal
+        (closeModal)="closeProfileModal()">
+    </app-profile-modal>
+}

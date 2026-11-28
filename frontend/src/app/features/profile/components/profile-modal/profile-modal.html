@@ -1,0 +1,71 @@
+
+<div class="modal-overlay">
+    <div class="profile-modal-container">
+        <div class="profile-modal-header">
+            <h2> 
+                @if(showChangePasswordForm){
+                    تغییر رمز عبور
+                }@else{
+                    پروفایل کاربری
+                }
+            </h2>
+            <button type="button" class="close-btn" (click)="closeModal.emit()"> ×</button>
+        </div>
+        @if(!showChangePasswordForm){
+        <div class="profile-info">
+            <p><strong>نام و نام خانوادگی:</strong>{{ currentUser?.fullName }}</p>
+            <p><strong>ایمیل:</strong>{{ currentUser?.email }}</p>
+            <p><strong>نقش:</strong>{{ currentUser?.role }}</p>
+        </div>
+        <div class="buttons">
+            <button type="button" class="change-password-btn" (click)="openChangePasswordForm()">تغییر رمز عبور</button>
+            <button type="button" class="logout-btn" (click)="onLogout()">خروج از حساب</button>
+        </div>
+        }
+        @else{
+            <form [formGroup]="changePasswordForm" (ngSubmit)="onChangePassword()">
+                <div class="password-input">
+                    <label>رمز عبور فعلی</label>
+                    <input type="password" formControlName="currentPassword" placeholder="رمز فعلی را وارد کنید" autocomplete="current-password">
+                    @if (isFieldInvalid('currentPassword')) {
+                        <small>وارد کردن رمز فعلی الزامی است</small>
+                    }
+                </div>
+                <div class="password-input">
+                    <label>رمز عبور جدید</label>
+                    <input type="password" formControlName="newPassword" placeholder="رمز جدید را وارد کنید" autocomplete="new-password">
+                    @if (isFieldInvalid('newPassword')) {
+
+                        @if (changePasswordForm.get('newPassword')?.hasError('required')) {
+                            <small>رمز عبور جدید را وارد کنید</small>
+                        }
+
+                        @if (changePasswordForm.get('newPassword')?.hasError('minlength')) {
+                            <small>رمز عبور باید حداقل ۸ کاراکتر باشد</small>
+                        }
+                    }
+                </div>
+                <div class="password-input">
+                    <label>تکرار رمز عبور جدید</label>
+                    <input type="password" formControlName="confirmPassword" placeholder="رمز جدید را مجدد وارد کنید" autocomplete="new-password">
+                    @if (isFieldInvalid('confirmPassword')) {
+                        <small>تکرار رمز عبور الزامی است</small>
+                    }
+                </div>
+                @if (errorMessage) {
+                    <small class="error-message">{{ errorMessage }}</small>
+                }
+
+                @if (successMessage) {
+                    <small class="success-message">{{ successMessage }}</small>
+                }
+
+
+                <div class="buttons">
+                    <button type="submit" class="change-password-btn" [disabled]="changePasswordForm.invalid"> ثبت رمز جدید</button>
+                    <button type="button" class="cancel-btn" (click)="cancelChangePassword()"> انصراف</button>
+                </div>
+            </form>
+        }
+    </div>
+</div>

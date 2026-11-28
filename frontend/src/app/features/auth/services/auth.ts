@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { Observable,tap,catchError, throwError } from 'rxjs';
 import { HttpClientBase } from '../../../core/services/http-client-base';
-import { ILoginRequest, IAuthResponse } from '../../../shared/models/auth.models';
+import { ILoginRequest, IAuthResponse, IChangePasswordRequest, IChangePasswordResponse } from '../../../shared/models/auth.models';
 import { IUser } from '../../../shared/models/user.model';
 
 
@@ -73,6 +73,9 @@ export class Auth {
       );
 
     }
+  changePassword(data: IChangePasswordRequest):Observable<IChangePasswordResponse>{
+    return this._api.post<IChangePasswordResponse, IChangePasswordRequest>('api/auth/change-password',data);
+  }
 
   logout():void{
     sessionStorage.removeItem('access_token');

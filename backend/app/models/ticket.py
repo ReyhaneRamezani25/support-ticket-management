@@ -17,8 +17,6 @@ class Ticket(Base):
 
     description = Column(Text, nullable=False)
 
-    category = Column(String(100))
-
     priority = Column(String(30), default="Medium")
 
     status = Column(String(30), default="Open")
