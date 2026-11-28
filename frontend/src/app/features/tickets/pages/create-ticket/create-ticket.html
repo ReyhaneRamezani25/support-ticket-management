@@ -4,7 +4,7 @@
         <p>لطفا اطلاعات درخواست خود را وارد کنید</p>
     </div>
 
-    <form [formGroup]="ticketForm">
+    <form [formGroup]="ticketForm" (ngSubmit)="onSubmit()">
         <mat-form-field appearance="outline">
             <mat-label>عنوان درخواست</mat-label>
             <input matInput formControlName="title" placeholder="عنوان درخواست خود را وارد کنید">
@@ -46,9 +46,12 @@
                 <mat-option value="High">بالا</mat-option>
             </mat-select>
         </mat-form-field>
-
-        <button mat-flat-button type="button" [disabled]="ticketForm.invalid">
-            ثبت درخواست
+        @if(errorMessage){
+          <p class="error-message">{{errorMessage}}</p>
+         }
+        <button mat-flat-button type="submit" [disabled]="ticketForm.invalid || isSubmitting">
+           @if(isSubmitting){ در حال ارسال...}
+           @else {ثبت درخواست}
         </button>
     </form>
 </div>
