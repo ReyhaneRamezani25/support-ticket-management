@@ -13,10 +13,15 @@ export class HttpClientBase {
     return this._http.get<T>(`${this.baseUrl}/${endPoint}`);
   }
 
-   post<TResponse, TBody>(endpoint: string,body: TBody): Observable<TResponse> {
+  post<TResponse, TBody>(endpoint: string,body: TBody): Observable<TResponse> {
     return this._http.post<TResponse>(
       `${this.baseUrl}/${endpoint}`,
       body
     );
   }
+
+  patch<TResponse, TBody>(endpoint: string , body: TBody):Observable<TResponse>{
+    return this._http.patch<TResponse>(`${this.baseUrl}/${endpoint}`, body);
+  }
+
 }
