@@ -8,7 +8,7 @@ export class TicketStatusLabelPipe implements PipeTransform {
    transform(status: string): string {
     switch (status) {
       case 'Open':
-        return 'باز';
+        return 'جدید';
       case 'In Progress':
         return 'در حال بررسی';
       case 'Waiting for User':

@@ -9,6 +9,7 @@ from app.models.ticket_message import TicketMessage
 
 from app.routers.auth import router as auth_router
 from app.routers.tickets import router as tickets_router
+from app.routers.users import router as users_router
 
 
 # Create database tables
@@ -39,6 +40,7 @@ app.add_middleware(
 # Register routers
 app.include_router(auth_router)
 app.include_router(tickets_router)
+app.include_router(users_router)
 
 
 # Home endpoint

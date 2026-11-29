@@ -5,6 +5,7 @@ import { ITicketMessage,ISendTicketMessageRequest } from '../../../shared/models
 import { IAssignTicketRequest } from '../../../shared/models/ticket.model';
 import { ITicketStats } from '../../../shared/models/ticket-stats.model';
 import { HttpClientBase } from '../../../core/services/http-client-base';
+import { ISupportAgent } from '../../../shared/models/support-agent.model';
 @Injectable({
   providedIn: 'root',
 })
@@ -41,6 +42,10 @@ export class Ticket {
 
   updateTicketStatus(ticketId:number ,data:IUpdateTicketStatusRequest):Observable<ITicket>{
     return this._http.patch<ITicket,IUpdateTicketStatusRequest>(`api/tickets/${ticketId}/status`, data);
+  }
+
+  getSupportAgents():Observable<ISupportAgent[]>{
+    return this._http.get<ISupportAgent[]>('api/users/support-agents');
   }
 
   getDashboardStats():Observable<ITicketStats>{

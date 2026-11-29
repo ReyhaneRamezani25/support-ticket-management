@@ -1,20 +1,22 @@
-
 import { Component,inject,OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Ticket } from '../../../dashboard/services/ticket';
 import { Auth } from '../../../auth/services/auth';
 import { ITicket,TicketStatus } from '../../../../shared/models/ticket.model';
 import { ITicketMessage } from '../../../../shared/models/ticket-message.model';
+import { ISupportAgent } from '../../../../shared/models/support-agent.model';
 import { TicketPriorityLabelPipe } from '../../../../shared/pipes/ticket-priority-label-pipe';
 import { TicketStatusLabelPipe } from '../../../../shared/pipes/ticket-status-label-pipe';
 import { PersianShortDatePipe } from '../../../../shared/pipes/persian-short-date-pipe';
 import { TicketMessages } from '../../components/ticket-messages/ticket-messages';
 import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
 import { concatMap } from 'rxjs';
 
 @Component({
   selector: 'app-ticket-details',
-  imports: [TicketPriorityLabelPipe,TicketStatusLabelPipe,PersianShortDatePipe,TicketMessages,MatButtonModule],
+  imports: [TicketPriorityLabelPipe,TicketStatusLabelPipe,PersianShortDatePipe,TicketMessages,MatButtonModule,MatFormFieldModule,MatSelectModule],
   templateUrl: './ticket-details.html',
   styleUrl: './ticket-details.scss',
 })
@@ -27,15 +29,22 @@ export class TicketDetails implements OnInit {
 
     ticket: ITicket | null = null;
     messages: ITicketMessage[] = [];
+    supportAgents: ISupportAgent[] = [];
 
     errorMessage = '';
     claimErrorMessage = '';
     replyErrorMessage = '';
+    agentsErrorMessage = '';
+    assignErrorMessage = '';
 
     isLoading = false;
     isMessagesLoading = false;
     isClaiming = false;
     isSending = false;
+    isLoadingAgents = false;
+    isAssigning = false;
+
+    selectedAgentId: number | null = null;
 
     ngOnInit(){
       const ticketId = Number(this._router.snapshot.paramMap.get('id'));
@@ -56,6 +65,10 @@ export class TicketDetails implements OnInit {
           this.ticket = response;
           this.isLoading = false;
           this.loadMessages(ticketId);
+
+          if(this.canAdminAssign){
+            this.loadSupportAgents();
+          }
         },
         error:(err)=>{
           this.errorMessage = 'خطا در دریافت اطلاعات تیکت';
@@ -89,6 +102,11 @@ export class TicketDetails implements OnInit {
       return this.currentUser?.role === 'employee'
           && this.ticket?.created_by_id === this.currentUser?.id
           && this.ticket?.status === 'Waiting for User';
+    }
+
+    get canAdminAssign(): boolean {
+      return this.currentUser?.role === 'admin'
+          && this.ticket?.assigned_to_id === null;
     }
 
     claimTicket():void{
@@ -149,6 +167,48 @@ export class TicketDetails implements OnInit {
               });
           }
       });
+    }
+
+    loadSupportAgents(){
+      this.isLoadingAgents = true;
+      this.agentsErrorMessage = '';
+
+      this._ticket.getSupportAgents().subscribe({
+        next:(response)=>{
+          this.supportAgents = response;
+          this.isLoadingAgents = false;
+        },
+        error:(err)=>{
+          this.agentsErrorMessage = err.error?.detail || 'خطا در دریافت فهرست کارشناسان';
+          this.isLoadingAgents = false;
+        }
+      })
+    }
+
+    onAgentSelectionChange(agentId:number){
+      this.selectedAgentId = agentId;
+      this.assignErrorMessage = '';
+    }
+
+    assignTicketToAgent():void{
+       if(!this.ticket || !this.canAdminAssign || this.selectedAgentId === null || this.isAssigning){
+         return;
+       }
+
+       this.isAssigning = true;
+       this.assignErrorMessage = '';
+
+       this._ticket.assignTicket(this.ticket.id,{assigned_to_id:this.selectedAgentId}).subscribe({
+        next:(response)=>{
+          this.ticket = response;
+          this.selectedAgentId = null;
+          this.isAssigning = false;
+        },
+        error:(err)=>{
+          this.assignErrorMessage = err.error?.detail || 'خطا در اختصاص تیکت به کارشناس';
+          this.isAssigning = false;
+        }
+       })
     }
 
 }

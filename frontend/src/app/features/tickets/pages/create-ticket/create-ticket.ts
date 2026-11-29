@@ -24,7 +24,7 @@ export class CreateTicket {
 
   ticketForm = this._fb.nonNullable.group({
     title: ['',[Validators.required,Validators.maxLength(200),noWhitespaceValidator()]],
-    description: ['',[Validators.required,Validators.minLength(100),Validators.maxLength(300),noWhitespaceValidator()]],
+    description: ['',[Validators.required,Validators.minLength(100),Validators.maxLength(500),noWhitespaceValidator()]],
     priority: ['Medium' as TicketPriority,[Validators.required]]
   });
 

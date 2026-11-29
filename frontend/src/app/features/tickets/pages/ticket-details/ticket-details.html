@@ -1,4 +1,3 @@
-
 <div class="ticket-details-container">
 
     @if(isLoading){
@@ -31,6 +30,64 @@
 
         @if(claimErrorMessage){
             <p class="error-message">{{claimErrorMessage}}</p>
+        }
+
+        @if(canAdminAssign){
+
+            <div class="admin-assign-container">
+
+                <h3>اختصاص تیکت به کارشناس</h3>
+
+                @if(isLoadingAgents){
+                    <p>در حال دریافت فهرست کارشناسان...</p>
+                }
+                @else if(agentsErrorMessage){
+                    <p class="error-message">{{agentsErrorMessage}}</p>
+                }
+                @else if(supportAgents.length > 0){
+
+                    <mat-form-field appearance="outline" dir="rtl">
+                        <mat-label>انتخاب کارشناس</mat-label>
+
+                        <mat-select
+                            [value]="selectedAgentId"
+                            (selectionChange)="onAgentSelectionChange($event.value)"
+                            placeholder="یک کارشناس انتخاب کنید">
+
+                            @for(agent of supportAgents; track agent.id){
+                                <mat-option [value]="agent.id">
+                                    {{agent.fullName}} - {{agent.email}}
+                                </mat-option>
+                            }
+
+                        </mat-select>
+                    </mat-form-field>
+
+                    @if(assignErrorMessage){
+                        <p class="error-message">{{assignErrorMessage}}</p>
+                    }
+
+                    <button
+                        mat-flat-button
+                        (click)="assignTicketToAgent()"
+                        [disabled]="selectedAgentId === null || isAssigning">
+
+                        @if(isAssigning){
+                            در حال اختصاص...
+                        }
+                        @else {
+                            اختصاص تیکت
+                        }
+
+                    </button>
+
+                }
+                @else {
+                    <p>در حال حاضر کارشناس فعالی برای اختصاص وجود ندارد.</p>
+                }
+
+            </div>
+
         }
 
         <div class="ticket-details-info">
