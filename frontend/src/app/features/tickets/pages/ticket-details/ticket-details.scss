@@ -1,0 +1,103 @@
+
+.ticket-details-container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 35px auto 70px;
+    padding: 30px;
+    background-color: #fff;
+    border: 1px solid #ead5df;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(128, 0, 64, 0.06);
+    direction: rtl;
+    box-sizing: border-box;
+
+    .ticket-details-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+
+        h2 {
+            color: #800040;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        span {
+            background-color: #f7e8ef;
+            color: #800040;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+    }
+
+    .ticket-details-info {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin: 25px 0;
+
+        p {
+            background-color: #faf7f9;
+            border: 1px solid #f0e5eb;
+            border-radius: 9px;
+            padding: 15px;
+            margin: 0;
+            color: #555;
+            font-size: 14px;
+        }
+    }
+
+    .ticket-description {
+        background-color: #faf7f9;
+        border: 1px solid #f0e5eb;
+        border-radius: 12px;
+        padding: 22px;
+        margin-top: 20px;
+
+        h3 {
+            color: #800040;
+            font-size: 17px;
+            margin: 0 0 15px;
+        }
+
+        p {
+            color: #555;
+            font-size: 14px;
+            line-height: 2.2;
+            margin: 0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .ticket-details-container {
+        width: 95%;
+        padding: 18px;
+        margin: 20px auto 50px;
+
+        .ticket-details-header {
+            flex-direction: column;
+            align-items: flex-start;
+
+            h2 {
+                font-size: 20px;
+            }
+        }
+
+        .ticket-details-info {
+            grid-template-columns: 1fr;
+        }
+
+        .ticket-description {
+            padding: 16px;
+        }
+    }
+}

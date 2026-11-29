@@ -1,4 +1,3 @@
-
 import { ITicketUser } from './ticket.model';
 
 

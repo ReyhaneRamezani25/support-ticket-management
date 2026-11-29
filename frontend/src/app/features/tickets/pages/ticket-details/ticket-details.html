@@ -1,0 +1,27 @@
+<div class="ticket-details-container">
+    @if(isLoading){
+        <p>در حال دریافت اطلاعات تیکت...</p>
+    }
+    @else if(errorMessage){
+        <p>{{errorMessage}}</p>
+    }
+    @else if(ticket){
+        <div class="ticket-details-header">
+            <h2>{{ticket.title}}</h2>
+            <span>{{ticket.status | ticketStatusLabel}}</span>
+        </div>
+        <div class="ticket-details-info">
+            <p>شماره تیکت: {{ticket.id}}</p>
+            <p>اولویت: {{ticket.priority | ticketPriorityLabel}}</p>
+            <p>ثبت‌کننده: {{ticket.created_by.fullName}}</p>
+            <p>کارشناس: {{ticket.assigned_to?.fullName || 'تخصیص داده نشده'}}</p>
+            <p>تاریخ ثبت: {{ticket.created_at | persianShortDate}}</p>
+            <p>آخرین بروزرسانی: {{ticket.updated_at | persianShortDate}}</p>
+        </div>
+        <div class="ticket-description">
+            <h3>توضیحات درخواست</h3>
+            <p>{{ticket.description}}</p>
+        </div>
+    }
+
+</div>

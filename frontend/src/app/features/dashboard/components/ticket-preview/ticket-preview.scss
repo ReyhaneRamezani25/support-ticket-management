@@ -11,6 +11,12 @@
 
   box-shadow: 0 2px 8px rgba(128, 0, 64, 0.06);
   transition: all 0.2s ease;
+  .ticket-preview-container,
+  .ticket-preview-container *,
+  .ticket-preview-container *::before,
+  .ticket-preview-container *::after {
+      cursor: pointer !important;
+  }
 
   &:hover {
     transform: translateY(-3px);

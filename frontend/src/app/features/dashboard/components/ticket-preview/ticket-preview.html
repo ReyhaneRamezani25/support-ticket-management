@@ -1,5 +1,5 @@
 @if (ticket; as item) {
-  <mat-card class="ticket-preview-container">
+  <mat-card class="ticket-preview-container" (click)="onTicketClick()" style="cursor: pointer;">
 
     <mat-card-content>
 
@@ -10,7 +10,7 @@
         [class.status-waiting]="item.status === 'Waiting for User'"
         [class.status-resolved]="item.status === 'Resolved'"
       >
-        {{ getStatusLabel(item.status) }}
+        {{item.status | ticketStatusLabel}}
       </div>
 
       <div class="ticket-title">
@@ -26,7 +26,7 @@
             [class.priority-medium]="item.priority === 'Medium'"
             [class.priority-low]="item.priority === 'Low'"
           >
-            {{ getPriorityLabel(item.priority) }}
+            {{item.priority | ticketPriorityLabel}}
           </span>
         </p>
 

@@ -2,7 +2,7 @@
   @if (tickets.length > 0) {
     <div class="ticket-grid">
       @for (ticket of tickets; track ticket.id) {
-        <app-ticket-preview [ticket]="ticket"/>
+        <app-ticket-preview [ticket]="ticket" (ticketSelected)="onTicketSelected($event)"/>
       }
     </div>
   } @else {

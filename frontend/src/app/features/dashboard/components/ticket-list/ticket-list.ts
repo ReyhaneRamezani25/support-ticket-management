@@ -1,4 +1,4 @@
-import { Component,Input } from '@angular/core';
+import { Component,Input,Output,EventEmitter } from '@angular/core';
 import { ITicket } from '../../../../shared/models/ticket.model';
 import { TicketPreview } from '../ticket-preview/ticket-preview';
 @Component({
@@ -9,5 +9,9 @@ import { TicketPreview } from '../ticket-preview/ticket-preview';
 })
 export class TicketList {
   @Input() tickets: ITicket[] = [];
+  @Output() ticketSelected = new EventEmitter<number>();
+  onTicketSelected(ticketId:number):void{
+    this.ticketSelected.emit(ticketId);
+  }
 
 }

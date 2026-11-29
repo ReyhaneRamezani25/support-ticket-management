@@ -22,7 +22,7 @@
      }
      @if (!isLoading && !errorMessage) {
         <app-ticket-list
-            [tickets]="filteredTickets">
+            [tickets]="filteredTickets"  (ticketSelected)="onTicketSelected($event)">
         </app-ticket-list>
      }
 

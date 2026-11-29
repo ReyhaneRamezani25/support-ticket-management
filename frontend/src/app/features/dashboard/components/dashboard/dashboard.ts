@@ -7,6 +7,7 @@ import { Ticket } from '../../services/ticket';
 import { TicketList } from '../ticket-list/ticket-list';
 import { ITicket } from '../../../../shared/models/ticket.model';
 import { RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-dashboard',
   imports: [TicketFilter,MatButtonModule,TicketList,RouterLink],
@@ -16,6 +17,8 @@ import { RouterLink } from '@angular/router';
 export class Dashboard implements OnInit {
   private _auth = inject(Auth);
   private _ticket = inject(Ticket);
+  private _router  = inject(Router);
+
   currentUser = this._auth.getCurrentUser();
   filterOptions : ITicketFilterOption[] = [];
   selectedFilter : string = 'all';
@@ -116,6 +119,10 @@ export class Dashboard implements OnInit {
       return;
     }
      this.filteredTickets = [];
+  }
+
+  onTicketSelected(ticketId:number):void{
+    this._router.navigate(['/tickets',ticketId]);
   }
   
     
