@@ -7,6 +7,12 @@
                   ایجاد تیکت جدید
             </button>
             }
+        @else if (currentUser?.role === 'admin') {
+            <button mat-flat-button class="create-ticket-btn" (click)="openAddUserModal()">
+                <span class="plus-icon">+</span>
+                   افزودن کاربر جدید
+            </button>
+            }
     </div>
     <app-ticket-filter [options]="filterOptions" [selectedValue]="selectedFilter" (filterChange)="onFiterChange($event)" >
     </app-ticket-filter>

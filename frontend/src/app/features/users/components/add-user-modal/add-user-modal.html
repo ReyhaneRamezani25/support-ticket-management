@@ -1,0 +1,65 @@
+<form [formGroup]="userForm" (ngSubmit)="submitUser()">
+    <h2 mat-dialog-title>افزودن کاربر جدید</h2>
+    <mat-dialog-content>
+        <div class="add-user-form">
+            <mat-form-field appearance="outline" dir="rtl">
+                <mat-label>نام و نام خانوادگی</mat-label>
+                <input matInput type="text" formControlName="full_name" placeholder="نام کامل کاربر را وارد کنید">
+                @if(userForm.controls.full_name.hasError('minlength')){
+                    <mat-error>نام باید حداقل ۵ کاراکتر باشد.</mat-error>
+                }
+                @else if(userForm.controls.full_name.hasError('required') && userForm.controls.full_name.touched){
+                    <mat-error>نام و نام خانوادگی الزامی است.</mat-error>
+                }
+                @else if(userForm.controls.full_name.hasError('minlength')){
+                    <mat-error>نام باید حداقل ۵ کاراکتر باشد.</mat-error>
+                }
+                @else if(userForm.controls.full_name.hasError('pattern') && userForm.controls.full_name.touched){
+                    <mat-error>نام و نام خانوادگی باید با حروف فارسی نوشته شود.</mat-error>
+                }
+            </mat-form-field>
+            <mat-form-field appearance="outline" dir="rtl">
+                <mat-label>ایمیل</mat-label>
+                <input matInput formControlName="email" placeholder="example@email.com">
+                @if(userForm.controls.email.hasError('required') && userForm.controls.email.touched){
+                   <mat-error>ایمیل الزامی است.</mat-error>
+                }
+                @if(userForm.controls.email.hasError('email')){
+                   <mat-error>فرمت ایمیل معتبر نیست.</mat-error>
+                }
+            </mat-form-field>
+            <mat-form-field appearance="outline" dir="rtl">
+                <mat-label>رمز عبور</mat-label>
+                <input matInput formControlName="password" placeholder="رمز عبور اولیه را وارد کنید">
+                @if(userForm.controls.password.hasError('required') && userForm.controls.password.touched){
+                   <mat-error>رمز عبور الزامی است.</mat-error>
+                }
+                @if(userForm.controls.password.hasError('minlength')){
+                   <mat-error>رمز عبور باید حداقل ۸ کاراکتر باشد.</mat-error>
+                }
+            </mat-form-field>
+            <mat-form-field appearance="outline" dir="rtl">
+                <mat-label>نقش کاربر</mat-label>
+                <mat-select formControlName="role">
+                    <mat-option value="employee">کاربر عادی</mat-option>
+                    <mat-option value="support_agent">کارشناس پشتیبانی</mat-option>
+                    <mat-option value="admin">مدیر سیستم</mat-option>
+                </mat-select>
+            </mat-form-field>
+             @if(errorMessage){<p class="error-message">{{errorMessage}}</p>}
+        </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+        <button mat-button type="button" (click)="closeModal()" [disabled]="isSubmitting">انصراف</button>
+        <button mat-flat-button type="submit" [disabled]="isSubmitting">
+            @if(isSubmitting){
+            در حال ثبت...
+            }
+            @else {
+            ثبت کاربر
+            }
+        </button>
+    </mat-dialog-actions>
+
+</form>

@@ -14,7 +14,7 @@ export class TicketStatusLabelPipe implements PipeTransform {
       case 'Waiting for User':
         return 'منتظر پاسخ';
       case 'Resolved':
-        return 'حل‌شده';
+        return 'حل‌ شده';
       default:
         return status;
     }

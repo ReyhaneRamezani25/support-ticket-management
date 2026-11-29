@@ -14,41 +14,6 @@ export class TicketPreview {
   @Input({ required: true }) ticket!: ITicket;
   @Output() ticketSelected = new EventEmitter<number>();
 
-  getStatusLabel(status: string): string {
-    switch (status) {
-      case 'Open':
-        return 'باز';
-
-      case 'In Progress':
-        return 'در حال بررسی';
-
-      case 'Waiting for User':
-        return 'منتظر پاسخ';
-
-      case 'Resolved':
-        return 'حل‌ شده';
-
-      default:
-        return status;
-    }
-  }
-
-  getPriorityLabel(priority: string): string {
-    switch (priority) {
-      case 'High':
-        return 'بالا';
-
-      case 'Medium':
-        return 'متوسط';
-
-      case 'Low':
-        return 'پایین';
-
-      default:
-        return priority;
-    }
-  }
-
   onTicketClick(){
     this.ticketSelected.emit(this.ticket.id);
   }

@@ -9,7 +9,8 @@ import { TicketList } from '../ticket-list/ticket-list';
 import { ITicket } from '../../../../shared/models/ticket.model';
 import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
-
+import { MatDialog } from '@angular/material/dialog';
+import { AddUserModal } from '../../../users/components/add-user-modal/add-user-modal';
 @Component({
   selector: 'app-dashboard',
   imports: [TicketFilter,MatButtonModule,TicketList,RouterLink],
@@ -20,6 +21,7 @@ export class Dashboard implements OnInit {
   private _auth = inject(Auth);
   private _ticket = inject(Ticket);
   private _router  = inject(Router);
+  private _dialog = inject(MatDialog);
 
   currentUser = this._auth.getCurrentUser();
   filterOptions : ITicketFilterOption[] = [];
@@ -164,6 +166,25 @@ export class Dashboard implements OnInit {
 
   onTicketSelected(ticketId:number):void{
     this._router.navigate(['/tickets',ticketId]);
+  }
+
+  openAddUserModal(){
+
+    const dialogRef = this._dialog.open(AddUserModal, {
+      width: '500px',
+      maxWidth: '95vw',
+      direction: 'rtl',
+      disableClose: true
+    });
+
+    dialogRef.afterClosed().subscribe(response => {
+
+      if(response){
+        console.log('کاربر ایجاد شد:', response);
+      }
+
+    });
+
   }
 
 }

@@ -5,3 +5,10 @@ export interface IUser{
     role: 'admin' | 'support_agent' | 'employee',
     is_active: boolean,
 }
+
+export interface ICreateUserRequest {
+    full_name: string;
+    email: string;
+    password: string;
+    role: IUser['role'];
+}
