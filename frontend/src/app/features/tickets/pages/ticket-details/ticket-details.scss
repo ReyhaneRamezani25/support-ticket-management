@@ -19,20 +19,35 @@
         padding-bottom: 20px;
         border-bottom: 1px solid #eee;
 
-        h2 {
-            color: #800040;
-            font-size: 24px;
-            font-weight: 700;
-            margin: 0;
+        .ticket-title-status {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 0;
+
+            h2 {
+                color: #800040;
+                font-size: 24px;
+                font-weight: 700;
+                margin: 0;
+            }
+
+            span {
+                background-color: #f7e8ef;
+                color: #800040;
+                padding: 8px 18px;
+                border-radius: 20px;
+                font-size: 13px;
+                white-space: nowrap;
+            }
         }
 
-        span {
-            background-color: #f7e8ef;
-            color: #800040;
-            padding: 8px 18px;
-            border-radius: 20px;
-            font-size: 13px;
-            white-space: nowrap;
+        button {
+            flex-shrink: 0;
+            background-color: #800040;
+            color: white;
+            border-radius: 9px;
+            font-family: inherit;
         }
     }
 
@@ -87,8 +102,16 @@
             flex-direction: column;
             align-items: flex-start;
 
-            h2 {
-                font-size: 20px;
+            .ticket-title-status {
+                flex-wrap: wrap;
+
+                h2 {
+                    font-size: 20px;
+                }
+            }
+
+            button {
+                align-self: flex-start;
             }
         }
 

@@ -1,4 +1,6 @@
+
 <div class="ticket-details-container">
+
     @if(isLoading){
         <p>در حال دریافت اطلاعات تیکت...</p>
     }
@@ -6,10 +8,31 @@
         <p>{{errorMessage}}</p>
     }
     @else if(ticket){
+
         <div class="ticket-details-header">
-            <h2>{{ticket.title}}</h2>
-            <span>{{ticket.status | ticketStatusLabel}}</span>
+
+            <div class="ticket-title-status">
+                <h2>{{ticket.title}}</h2>
+                <span>{{ticket.status | ticketStatusLabel}}</span>
+            </div>
+
+            @if(currentUser?.role === 'support_agent' && ticket.assigned_to_id === null){
+                <button mat-flat-button (click)="claimTicket()" [disabled]="isClaiming">
+                    @if(isClaiming){
+                        در حال دریافت...
+                    }
+                    @else {
+                        دریافت تیکت
+                    }
+                </button>
+            }
+
         </div>
+
+        @if(claimErrorMessage){
+            <p class="error-message">{{claimErrorMessage}}</p>
+        }
+
         <div class="ticket-details-info">
             <p>شماره تیکت: {{ticket.id}}</p>
             <p>اولویت: {{ticket.priority | ticketPriorityLabel}}</p>
@@ -18,10 +41,23 @@
             <p>تاریخ ثبت: {{ticket.created_at | persianShortDate}}</p>
             <p>آخرین بروزرسانی: {{ticket.updated_at | persianShortDate}}</p>
         </div>
+
         <div class="ticket-description">
             <h3>توضیحات درخواست</h3>
             <p>{{ticket.description}}</p>
         </div>
+
+        <app-ticket-messages
+            [messages]="messages"
+            [currentUserId]="currentUser?.id ?? null"
+            [isLoading]="isMessagesLoading"
+            [canAgentReply]="canAgentReply"
+            [canUserReply]="canUserReply"
+            [isSending]="isSending"
+            [replyErrorMessage]="replyErrorMessage"
+            (replySubmitted)="onReplySubmitted($event)"
+        />
+
     }
 
 </div>

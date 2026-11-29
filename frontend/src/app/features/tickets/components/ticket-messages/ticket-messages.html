@@ -1,0 +1,97 @@
+
+<div class="ticket-messages" dir="rtl">
+
+    <h3>مکالمات تیکت</h3>
+
+    @if(isLoading){
+        <p>در حال دریافت پیام‌ها...</p>
+    }
+    @else if(messages.length > 0){
+        <div class="messages-list">
+
+            @for(message of messages; track message.id){
+                <div class="message-row" [class.my-message]="message.sender_id === currentUserId" [class.other-message]="message.sender_id !== currentUserId">
+
+                    <div class="message-bubble">
+
+                        <div class="message-header">
+                            <strong>{{message.sender.fullName}}</strong>
+                            <span>{{message.created_at | persianShortDate}}</span>
+                        </div>
+
+                        <p>{{message.message}}</p>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    @else {
+        <p>هنوز پیامی برای این تیکت ثبت نشده است.</p>
+    }
+
+    @if(canAgentReply || canUserReply){
+
+        <div class="reply-form-container">
+
+            <h3>
+                @if(canAgentReply){
+                    ارسال پاسخ به کاربر
+                }
+                @else {
+                    ارسال پاسخ به کارشناس
+                }
+            </h3>
+
+            <form [formGroup]="replyForm" (ngSubmit)="onSubmitReply()" dir="rtl">
+
+                <mat-form-field appearance="outline">
+                    <mat-label>متن پیام</mat-label>
+
+                    <textarea matInput rows="5" formControlName="message" placeholder="پیام خود را بنویسید..."></textarea>
+
+                    @if(replyForm.controls.message.hasError('required') && replyForm.controls.message.touched){
+                        <mat-error>وارد کردن پیام الزامی است.</mat-error>
+                    }
+                    @else if(replyForm.controls.message.hasError('whitespace')){
+                        <mat-error>پیام نمی‌تواند فقط شامل فاصله باشد.</mat-error>
+                    }
+
+                </mat-form-field>
+
+                @if(canAgentReply){
+                    <mat-form-field appearance="outline">
+                        <mat-label>وضعیت تیکت پس از پاسخ</mat-label>
+
+                        <mat-select formControlName="status">
+                            <mat-option value="In Progress">در حال بررسی</mat-option>
+                            <mat-option value="Waiting for User">منتظر پاسخ کاربر</mat-option>
+                            <mat-option value="Resolved">حل‌شده</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                }
+
+                @if(replyErrorMessage){
+                    <p class="error-message">{{replyErrorMessage}}</p>
+                }
+
+                <button mat-flat-button type="submit" [disabled]="replyForm.invalid || isSending">
+
+                    @if(isSending){
+                        در حال ارسال...
+                    }
+                    @else {
+                        ارسال پیام
+                    }
+
+                </button>
+
+            </form>
+
+        </div>
+
+    }
+
+</div>
