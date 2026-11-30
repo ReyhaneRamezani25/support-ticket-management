@@ -1,0 +1,32 @@
+.delete-user-modal{
+    h2{
+        color: #800040;
+        font-size: 21px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .confirmation-text {
+        color: #555;
+        font-size: 14px;
+        line-height: 2;
+
+        strong {
+            color: #800040;
+            font-weight: 700;
+        }
+    }
+
+    .cancel-btn {
+        background-color: #e0b9b9;
+        color: #800040;
+    }
+
+    .confirm-delete-btn {
+        background-color: #800040;
+        color: #fff;
+    }
+}

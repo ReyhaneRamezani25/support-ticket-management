@@ -11,9 +11,10 @@ import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { AddUserModal } from '../../../users/components/add-user-modal/add-user-modal';
+import { UsersTable } from '../../../users/components/users-table/users-table';
 @Component({
   selector: 'app-dashboard',
-  imports: [TicketFilter,MatButtonModule,TicketList,RouterLink],
+  imports: [TicketFilter,MatButtonModule,TicketList,RouterLink,UsersTable],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })
@@ -69,7 +70,8 @@ export class Dashboard implements OnInit {
         { label: 'تخصیص‌ نیافته', value: 'unassigned' },
         { label: 'در حال بررسی', value: 'In Progress' },
         { label: 'منتظر پاسخ', value: 'Waiting for User' },
-        { label: 'حل‌ شده', value: 'Resolved' }
+        { label: 'حل‌ شده', value: 'Resolved' },
+        { label: 'جدول کاربران', value: 'users' }
       ];
     }
   }
@@ -97,6 +99,9 @@ export class Dashboard implements OnInit {
   }
 
   applyFilter(){
+    if (this.selectedFilter === 'users') {
+      return;
+    }
 
     if(this.selectedFilter==='all'){
        this.filteredTickets = [...this.allTickets];

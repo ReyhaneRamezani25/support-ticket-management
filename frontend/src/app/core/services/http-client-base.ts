@@ -24,4 +24,8 @@ export class HttpClientBase {
     return this._http.patch<TResponse>(`${this.baseUrl}/${endpoint}`, body);
   }
 
+  delete<TResponse>(endponit:string):Observable<TResponse>{
+    return this._http.delete<TResponse>(`${this.baseUrl}/${endponit}`);
+  }
+
 }

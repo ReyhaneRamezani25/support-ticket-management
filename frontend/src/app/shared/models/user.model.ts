@@ -12,3 +12,7 @@ export interface ICreateUserRequest {
     password: string;
     role: IUser['role'];
 }
+
+export interface IDeleteUserResponse {
+    message: string;
+}

@@ -1,0 +1,22 @@
+<div class="delete-user-modal" dir="rtl">
+    <h2 mat-dialog-title>تایید حذف کاربر</h2>
+     <mat-dialog-content>
+        <p class="confirm-text">آیا از حذف <strong>{{user.fullName}}</strong> اطمینان دارید؟ </p>
+        <div class="warning-container">
+            @if(user.role==='employee'){
+                <p>با حدف این کاربر تمام تیکت هایی که ثبت کرده و پیام ها حذف خواهد شد!</p>
+            }
+            @else if(user.role==='support_agent'){
+                <p>با حذف این کاربر تیکت های اختصاص یافته به این کارشناس به اختصاص نیافته تغییر خواهد کرد و پیام ها حفظ خواهد شد!</p>
+            }
+            @else{
+                <p>حساب این مدیر غیر فعال خواهد شد!</p>
+            }
+        </div>
+        <p class="role-info">نقش کاربر : {{user.role | userRoleLabel}}</p>
+     </mat-dialog-content>
+     <mat-dialog-actions align="end">
+        <button mat-button class="cancel-btn" (click)="cancelDelete()"> انصراف</button>
+        <button mat-flat-button class="confirm-delete-btn" (click)="confirmDelete()"> تأیید حذف</button>
+    </mat-dialog-actions>
+</div>

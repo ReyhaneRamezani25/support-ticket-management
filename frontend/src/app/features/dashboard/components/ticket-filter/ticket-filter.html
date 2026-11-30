@@ -3,7 +3,5 @@
         @for(option of options; track option.value){
             <button class="filter-btn" [class.active]="selectedValue === option.value" [attr.aria-pressed]="selectedValue === option.value" (click)="selectFilter(option.value)">{{option.label}}</button>
         }
-
     </div>
-
 </div>

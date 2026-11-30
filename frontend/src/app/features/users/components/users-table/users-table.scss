@@ -1,0 +1,160 @@
+.users-table-container {
+    width: 90%;
+    direction: rtl;
+    margin: 30px auto;
+    box-sizing: border-box;
+    padding: 25px;
+    background-color: #fff;
+    border: 1px solid #ead5df;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(128, 0, 64, 0.05);
+
+    .users-header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 20px;
+
+        h2 {
+            color: #800040;
+            font-size: 26px;
+            font-weight: 700;
+            margin: 0;
+        }
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+
+        table {
+            width: 100%;
+            min-width: 600px;
+            background-color: #fff;
+            border-collapse: collapse;
+            border: 1px solid #ead5df;
+        }
+
+        th,
+        td {
+            border: 1px solid #ead5df;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: #debdce;
+            color: #800040;
+            font-weight: 700;
+            font-size: 13px;
+            white-space: nowrap;
+            padding: 15px 12px;
+        }
+
+        td {
+            color: #555;
+            font-size: 13px;
+            padding: 13px 12px;
+        }
+
+        tr.mat-mdc-row:hover td {
+            background-color: #fdf8fa;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .role-employee {
+            background-color: #f0f0f0;
+            color: #555;
+        }
+
+        .role-agent {
+            background-color: #e8efff;
+            color: #315eb5;
+        }
+
+        .role-admin {
+            background-color: #f7e8ef;
+            color: #800040;
+        }
+
+        .delete-btn {
+            border: none;
+            background: transparent;
+            padding: 5px;
+            margin: 0 auto;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            img {
+                width: 24px;
+                height: 24px;
+                object-fit: contain;
+                display: block;
+                transition: transform 0.2s ease;
+            }
+
+            &:hover img {
+                transform: scale(1.15);
+            }
+        }
+    }
+
+    .loading-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 0;
+        gap: 15px;
+
+        p {
+            color: #777;
+            font-size: 13px;
+        }
+    }
+
+    .empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 0;
+        color: #999;
+
+        mat-icon {
+            font-size: 40px;
+            width: 40px;
+            height: 40px;
+        }
+
+        p {
+            font-size: 14px;
+        }
+    }
+
+    .success-message,
+    .error-message {
+        padding: 12px 15px;
+        border-radius: 8px;
+        font-size: 13px;
+        margin-bottom: 18px;
+    }
+
+    .success-message {
+        background-color: #e8f5ec;
+        color: #23834a;
+    }
+
+    .error-message {
+        background-color: #fff0f0;
+        color: #d32f2f;
+    }
+}

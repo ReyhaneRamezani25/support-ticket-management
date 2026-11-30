@@ -16,20 +16,23 @@
     </div>
     <app-ticket-filter [options]="filterOptions" [selectedValue]="selectedFilter" (filterChange)="onFiterChange($event)" >
     </app-ticket-filter>
-    @if (isLoading) {
-        <p class="loading-message">
-            در حال دریافت تیکت‌ها...
-        </p>
-     }
-     @if (errorMessage) {
-        <p class="error-message">
-            {{ errorMessage }}
-        </p>
-     }
-     @if (!isLoading && !errorMessage) {
-        <app-ticket-list
-            [tickets]="filteredTickets"  (ticketSelected)="onTicketSelected($event)">
-        </app-ticket-list>
-     }
+     @if (currentUser?.role === 'admin' && selectedFilter === 'users') {<app-users-table/>}
+     @else{
+        @if (isLoading) {
+            <p class="loading-message">
+                در حال دریافت تیکت‌ها...
+            </p>
+        }
+        @if (errorMessage) {
+            <p class="error-message">
+                {{ errorMessage }}
+            </p>
+        }
+        @if (!isLoading && !errorMessage) {
+            <app-ticket-list
+                [tickets]="filteredTickets"  (ticketSelected)="onTicketSelected($event)">
+            </app-ticket-list>
+        }
+    }
 
 </div>
