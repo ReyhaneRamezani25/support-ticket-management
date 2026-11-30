@@ -305,7 +305,73 @@ def get_tickets(
 
 
 # ==================================================
-# 3. GET TICKET DETAILS
+# 3. GET USER RELATED TICKETS
+# GET /api/tickets/by-user/{user_id}
+# ==================================================
+
+@router.get(
+    "/by-user/{user_id}",
+    response_model=list[TicketResponse]
+)
+def get_user_related_tickets(
+    user_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    # Only Admin can access this endpoint
+    if current_user.role != "admin":
+
+        raise HTTPException(
+            status_code=403,
+            detail="فقط مدیر سیستم اجازه مشاهده تیکت‌های سایر کاربران را دارد"
+        )
+
+    # Find target user
+    target_user = db.query(User).filter(
+        User.id == user_id
+    ).first()
+
+    if not target_user:
+
+        raise HTTPException(
+            status_code=404,
+            detail="کاربر موردنظر پیدا نشد"
+        )
+
+    # Employee: Get tickets created by this user
+    if target_user.role == "employee":
+
+        query = db.query(Ticket).filter(
+            Ticket.created_by_id == user_id
+        )
+
+    # Support Agent: Get tickets assigned to this agent
+    elif target_user.role == "support_agent":
+
+        query = db.query(Ticket).filter(
+            Ticket.assigned_to_id == user_id
+        )
+
+    else:
+
+        raise HTTPException(
+            status_code=400,
+            detail="برای این نقش، مشاهده تیکت‌ها از طریق این API امکان‌پذیر نیست"
+        )
+
+    tickets = query.order_by(
+        Ticket.created_at.desc()
+    ).all()
+
+    return [
+        serialize_ticket(ticket, db)
+        for ticket in tickets
+    ]
+
+
+# ==================================================
+# 4. GET TICKET DETAILS
 # GET /api/tickets/{ticket_id}
 # ==================================================
 
@@ -329,7 +395,7 @@ def get_ticket_details(
 
 
 # ==================================================
-# 4. GET TICKET MESSAGES
+# 5. GET TICKET MESSAGES
 # GET /api/tickets/{ticket_id}/messages
 # ==================================================
 
@@ -362,7 +428,7 @@ def get_ticket_messages(
 
 
 # ==================================================
-# 5. SEND TICKET MESSAGE
+# 6. SEND TICKET MESSAGE
 # POST /api/tickets/{ticket_id}/messages
 # ==================================================
 
@@ -426,7 +492,7 @@ def send_ticket_message(
 
 
 # ==================================================
-# 6. CLAIM TICKET
+# 7. CLAIM TICKET
 # POST /api/tickets/{ticket_id}/claim
 # ==================================================
 
@@ -467,7 +533,7 @@ def claim_ticket(
 
 
 # ==================================================
-# 7. ASSIGN TICKET
+# 8. ASSIGN TICKET
 # PATCH /api/tickets/{ticket_id}/assign
 # ==================================================
 
@@ -527,7 +593,7 @@ def assign_ticket(
 
 
 # ==================================================
-# 8. UPDATE TICKET STATUS
+# 9. UPDATE TICKET STATUS
 # PATCH /api/tickets/{ticket_id}/status
 # ==================================================
 
@@ -582,7 +648,7 @@ def update_ticket_status(
 
 
 # ==================================================
-# 9. DASHBOARD STATISTICS
+# 10. DASHBOARD STATISTICS
 # GET /api/tickets/dashboard/stats
 # ==================================================
 

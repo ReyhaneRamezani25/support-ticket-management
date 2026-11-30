@@ -1,0 +1,62 @@
+.user-detail-container {
+    width: 100%;
+    direction: rtl;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #fff;
+
+    h2 {
+        color: #800040;
+        font-size: 21px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .user-info {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        mat-label{
+            color: #800040;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+    }
+
+    .user-info-row,
+    .ticket-info-row{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 10px 12px;
+        
+        span {
+            color: #777;
+            font-size: 13px;
+        }
+
+        strong {
+            color: #444;
+            font-size: 13px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+            text-align: left;
+        }
+    }
+
+    .user-stats {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    button {
+        background-color: #800040;
+        color: #fff;
+        border-radius: 8px;
+    }
+}

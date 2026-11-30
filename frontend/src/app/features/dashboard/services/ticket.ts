@@ -53,4 +53,8 @@ export class Ticket {
     return this._http.get<ITicketStats>('api/tickets/dashboard/stats');
   }
 
+  getUserRelatedTickets(userId:number):Observable<ITicket[]>{
+    return this._http.get<ITicket[]>(`api/tickets/by-user/${userId}`);
+  }
+
 }

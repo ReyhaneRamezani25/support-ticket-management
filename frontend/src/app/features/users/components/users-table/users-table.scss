@@ -55,6 +55,13 @@
             color: #555;
             font-size: 13px;
             padding: 13px 12px;
+
+            &.action-td{
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+
+             }
         }
 
         tr.mat-mdc-row:hover td {
@@ -85,7 +92,7 @@
             color: #800040;
         }
 
-        .delete-btn {
+        button {
             border: none;
             background: transparent;
             padding: 5px;

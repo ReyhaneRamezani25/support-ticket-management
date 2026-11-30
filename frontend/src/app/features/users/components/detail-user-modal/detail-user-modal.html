@@ -1,0 +1,54 @@
+<div class="user-detail-container" dir="rtl">
+    <h2 mat-dialog-title>اطلاعات کاربر</h2>
+    <mat-dialog-content>
+        <div class="user-info">
+            <mat-label>مشخصات کاربر</mat-label>
+            <div class="user-info-row">
+                <span>نام و نام خانوادگی :</span>
+                <strong>{{user.fullName}}</strong>
+            </div>
+            <div class="user-info-row">
+                <span>ایمیل :</span>
+                <strong>{{user.email}}</strong>
+            </div>
+            <div class="user-info-row">
+                <span>نقش</span>
+                <strong>{{user.role | userRoleLabel }}</strong>
+            </div>
+            <mat-divider></mat-divider>
+            @if(user.role!=='admin'){
+                <div class="user-stats">
+                    <mat-label>آمار تیکت ها</mat-label>
+                    <div class="ticket-info-row">
+                        <span>تعداد کل تیکت ها :</span>
+                        <strong>{{allTicketNum}}</strong>
+                    </div>
+                    @if(user.role==='employee'){
+                        <div class="ticket-info-row">
+                            <span>تیکت های جدید :</span>
+                            <strong>{{newTicketNum}}</strong>
+                        </div>
+                    }
+                    <div class="ticket-info-row">
+                        <span>تیکت های باز :</span>
+                        <strong>{{openTicketNum}}</strong>
+                    </div>
+                    <div class="ticket-info-row">
+                        <span>تیکت های در حال بررسی :</span>
+                        <strong>{{inProgressTicketNum}}</strong>
+                    </div>
+                    <div class="ticket-info-row">
+                        <span>تیکت های در انتظار پاسخ :</span>
+                        <strong>{{waitingToAnswerNum}}</strong>
+                    </div>
+                    <div class="ticket-info-row">
+                        <span>تیکت های حل شده</span>
+                        <strong>{{doneTicketNum}}</strong>
+                    </div>
+                </div>
+            }
+            <button mat-flat-button (click)="closeModal()">بستن</button>
+        </div>
+    </mat-dialog-content>
+
+</div>

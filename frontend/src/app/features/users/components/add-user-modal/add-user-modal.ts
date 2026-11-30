@@ -45,7 +45,7 @@ export class AddUserModal {
         this._dialogRef.close(response);
       },
       error:(err)=>{
-        this.errorMessage = this.errorMessage = err.error?.detail || 'خطا در ایجاد کاربر جدید';
+        this.errorMessage = err.error?.detail || 'خطا در ایجاد کاربر جدید';
         this.isSubmitting = false;
       }
     })

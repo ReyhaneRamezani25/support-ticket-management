@@ -7,15 +7,17 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { DeleteUserModal } from '../delete-user-modal/delete-user-modal';
+import { DetailUserModal } from '../detail-user-modal/detail-user-modal';
 @Component({
   selector: 'app-users-table',
-  imports: [ MatTableModule,MatButtonModule,MatIconModule,MatDialogModule,MatProgressSpinnerModule],
+  imports: [MatTableModule,MatButtonModule,MatIconModule,MatDialogModule,MatProgressSpinnerModule],
   templateUrl: './users-table.html',
   styleUrl: './users-table.scss',
 })
 export class UsersTable implements OnInit {
   private _user = inject(User);
   private _dialog = inject(MatDialog);
+  private _dialogDetail = inject(MatDialog);
 
   users:IUser[] = [];
 
@@ -122,6 +124,16 @@ export class UsersTable implements OnInit {
         this.userToDelete = null;
       }
     })
+  }
+
+  openDetailModal(user:IUser){
+    const dialogRef = this._dialogDetail.open(DetailUserModal, {
+      width: '430px',
+      maxWidth: '95vw',
+      direction: 'rtl',
+      data: user,
+      disableClose: true
+    });
   }
 
 }

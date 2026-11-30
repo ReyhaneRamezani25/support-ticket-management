@@ -82,17 +82,24 @@
                         عملیات
                     </th>
 
-                    <td mat-cell *matCellDef="let user">
+                    <td mat-cell *matCellDef="let user" class="action-td">
 
                         <button
                             class="delete-btn"
                             (click)="requestDelete(user)"
                             [disabled]="isDeletingUserId !== null"
                             aria-label="حذف کاربر">
-
                             <img src="/assets/trash.png" alt="حذف">
-
                         </button>
+                        @if(user.role!=='admin'){
+                            <button
+                                class="detail-btn"
+                                (click)="openDetailModal(user)"
+                                [disabled]="isDeletingUserId !== null"
+                                aria-label="حذف کاربر">
+                                <img src="/assets/eye.png" alt="حذف">
+                            </button>
+                        }
 
                     </td>
 
