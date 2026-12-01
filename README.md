@@ -219,6 +219,13 @@ http://127.0.0.1:8000/docs
 امکان جستجوی کاربران بر اساس نام، نام خانوادگی، ایمیل و نقش کاربری در نظر گرفته شده است. نتایج جستجو همزمان با تایپ کاربر و بدون نیاز به ارسال درخواست مجدد به بک اند بروزرسانی می شوند.
 
 
+<img width="1920" height="1000" alt="Screenshot (4090)" src="https://github.com/user-attachments/assets/10a13cdd-25a4-4283-a048-2b4046bf4403" />
+
+<img width="1920" height="996" alt="Screenshot (4091)" src="https://github.com/user-attachments/assets/2a337d18-904f-4b65-8290-0705c75e2e19" />
+
+<img width="1920" height="930" alt="Screenshot (4092)" src="https://github.com/user-attachments/assets/51ab692f-b555-4572-8dec-3f4b41c33d49" />
+
+
 
 
 
