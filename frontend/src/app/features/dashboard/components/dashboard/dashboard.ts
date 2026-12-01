@@ -1,4 +1,4 @@
-import { Component,inject,OnInit } from '@angular/core';
+import { Component,computed,inject,OnInit,signal } from '@angular/core';
 import { Auth } from '../../../auth/services/auth';
 import { TicketFilter } from '../ticket-filter/ticket-filter';
 import { ITicketFilterOption } from '../../models/ticket-filter.model';
@@ -13,6 +13,7 @@ import { AddUserModal } from '../../../users/components/add-user-modal/add-user-
 import { UsersTable } from '../../../users/components/users-table/users-table';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
+import { DashboardFilter } from '../../services/dashboard-filter';
 @Component({
   selector: 'app-dashboard',
   imports: [TicketFilter,MatButtonModule,TicketList,RouterLink,UsersTable,MatFormFieldModule,MatSelectModule],
@@ -24,19 +25,25 @@ export class Dashboard implements OnInit {
   private _ticket = inject(Ticket);
   private _router  = inject(Router);
   private _dialog = inject(MatDialog);
+  private _dashboardFilter = inject(DashboardFilter);
 
   currentUser = this._auth.getCurrentUser();
   filterOptions : ITicketFilterOption[] = [];
-  selectedFilter : string = 'all';
-  selectedPriority: string = 'all';
-  allTickets: ITicket[] = [];
-  filteredTickets: ITicket[] = [];
+  allTickets= signal<ITicket[]>([]);
   isLoading = false;
   errorMessage = '';
 
   ngOnInit(): void {
     this.setFilterOptions();
     this.loadTickets();
+  }
+
+  get selectedFilter():string{
+    return this._dashboardFilter.selectedFilter();
+  }
+
+  get selectedPriority():string{
+    return this._dashboardFilter.selectedPriority();
   }
 
   setFilterOptions(){
@@ -79,21 +86,11 @@ export class Dashboard implements OnInit {
   }
 
   onFiterChange(value:string){
-    this.selectedFilter = value;
-    this.applyFilter();
+    this._dashboardFilter.selectedFilter.set(value);
   }
 
   onPriorityChange(value: string): void {
-    this.selectedPriority = value;
-  }
-
-  get displayedTickets():ITicket[]{
-    if(this.selectedPriority==='all'){
-      return this.filteredTickets;
-    }
-
-    return this.filteredTickets.filter(t=> t.priority===this.selectedPriority);
-
+    this._dashboardFilter.selectedPriority.set(value);
   }
 
 
@@ -103,8 +100,7 @@ export class Dashboard implements OnInit {
 
     this._ticket.getTickets().subscribe({
       next:(response)=>{
-        this.allTickets = response;
-        this.applyFilter();
+        this.allTickets.set(response);
         this.isLoading = false;
       },
       error:(err)=>{
@@ -114,83 +110,70 @@ export class Dashboard implements OnInit {
     })
   }
 
-  applyFilter(){
-    if (this.selectedFilter === 'users') {
-      return;
+  filteredTickets = computed<ITicket[]>(()=>{
+    const tickets = this.allTickets();
+    const filter = this._dashboardFilter.selectedFilter();
+
+    if(filter === 'users'){
+      return [];
     }
 
-    if(this.selectedFilter==='all'){
-       this.filteredTickets = [...this.allTickets];
-       return;
+    if(filter === 'all'){
+      return tickets;
     }
 
-    if(this.selectedFilter === 'active'){
+    if(filter === 'active'){
       if(this.currentUser?.role==='support_agent'){
-        this.filteredTickets = this.allTickets.filter(
-          ticket => ticket.status!=='Resolved' && ticket.assigned_to_id === this.currentUser?.id
-        )
+        return tickets.filter(ticket => ticket.status!=='Resolved' && ticket.assigned_to_id === this.currentUser?.id);
       }
-      else{
-        this.filteredTickets = this.allTickets.filter(
-          ticket => ticket.status !== 'Resolved'
-      );
-      }
-      return;
+
+      return tickets.filter(ticket => ticket.status !== 'Resolved');
     }
 
-    
-    if(this.selectedFilter === 'Open'){
-      this.filteredTickets = this.allTickets.filter(
-        ticket => ticket.status === 'Open'
-      );
-      return;
+    if(filter === 'Open'){
+      return tickets.filter(ticket => ticket.status === 'Open');
+  
     }
 
-    if (this.selectedFilter === 'In Progress') {
-      this.filteredTickets = this.allTickets.filter(
-        ticket => ticket.status === 'In Progress'
-      );
-      return;
+    if(filter === 'In Progress'){
+      return tickets.filter(ticket => ticket.status === 'In Progress');
     }
 
-    if (this.selectedFilter === 'Waiting for User') {
-      this.filteredTickets = this.allTickets.filter(
-        ticket => ticket.status === 'Waiting for User'
-      );
-      return;
+    if(filter === 'Waiting for User'){
+      return tickets.filter(ticket => ticket.status === 'Waiting for User');
     }
 
-    if (this.selectedFilter === 'Resolved') {
-      this.filteredTickets = this.allTickets.filter(
-        ticket => ticket.status === 'Resolved'
-      );
-      return;
+    if(filter === 'Resolved'){
+      return tickets.filter(ticket => ticket.status === 'Resolved');
     }
 
-    if (this.selectedFilter === 'new') {
-      this.filteredTickets = this.allTickets.filter(
-        ticket => ticket.status === 'Open' && ticket.assigned_to_id === null
-      );
-      return;
+    if (filter === 'new'){
+      return tickets.filter(ticket => ticket.status === 'Open' && ticket.assigned_to_id === null);
     }
 
-    if (this.selectedFilter === 'mine') {
-      this.filteredTickets = this.allTickets.filter(
-        ticket => ticket.assigned_to_id === this.currentUser?.id
-      );
-      return;
+    if(filter === 'mine'){
+      return tickets.filter(ticket => ticket.assigned_to_id === this.currentUser?.id);
     }
 
-    if (this.selectedFilter === 'assigned') {
-      this.filteredTickets = this.allTickets.filter(
-        ticket => ticket.assigned_to_id !== null
-      );
-      return;
+    if(filter === 'assigned'){
+      return tickets.filter(ticket => ticket.assigned_to_id !== null);
     }
 
-    this.filteredTickets = [];
-  }
+    return [];
+  });
 
+  displayedTickets = computed<ITicket[]>(()=>{
+    const tickets = this.filteredTickets();
+    const priority = this._dashboardFilter.selectedPriority();
+
+    if(priority === 'all'){
+      return tickets;
+    }
+
+    return tickets?.filter(ticket => ticket.priority === priority);
+  })
+
+  
   onTicketSelected(ticketId:number):void{
     this._router.navigate(['/tickets',ticketId]);
   }

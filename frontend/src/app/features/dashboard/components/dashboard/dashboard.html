@@ -43,7 +43,7 @@
         }
         @if (!isLoading && !errorMessage) {
             <app-ticket-list
-                [tickets]="displayedTickets"  (ticketSelected)="onTicketSelected($event)">
+                [tickets]="displayedTickets()" (ticketSelected)="onTicketSelected($event)">
             </app-ticket-list>
         }
     }
