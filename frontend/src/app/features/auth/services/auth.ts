@@ -3,13 +3,14 @@ import { Observable,tap,catchError, throwError } from 'rxjs';
 import { HttpClientBase } from '../../../core/services/http-client-base';
 import { ILoginRequest, IAuthResponse, IChangePasswordRequest, IChangePasswordResponse } from '../../../shared/models/auth.models';
 import { IUser } from '../../../shared/models/user.model';
-
+import { DashboardFilter } from '../../dashboard/services/dashboard-filter';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Auth {
   private _api = inject(HttpClientBase);
+  private _dashboardFilter = inject(DashboardFilter);
   currentUser: IUser | null = this.getStoredUser();
 
   login(data:ILoginRequest):Observable<IAuthResponse>{
@@ -81,5 +82,6 @@ export class Auth {
     sessionStorage.removeItem('access_token');
     sessionStorage.removeItem('user');
     this.currentUser = null;
+    this._dashboardFilter.resetFilters();
   }
 }
