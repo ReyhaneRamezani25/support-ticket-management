@@ -14,6 +14,7 @@
                 <h2>{{ticket.title}}</h2>
                 <span>{{ticket.status | ticketStatusLabel}}</span>
             </div>
+            <button mat-stroked-button class="back-dashboard-btn" routerLink="/dashboard"> بازگشت به داشبورد</button>
 
             @if(currentUser?.role === 'support_agent' && ticket.assigned_to_id === null){
                 <button mat-flat-button (click)="claimTicket()" [disabled]="isClaiming">

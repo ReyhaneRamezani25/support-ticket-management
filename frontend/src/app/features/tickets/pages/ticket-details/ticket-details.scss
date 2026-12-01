@@ -168,3 +168,16 @@
         text-align: right;
     }
 }
+
+.back-dashboard-btn {
+    flex-shrink: 0;
+    color: #800040;
+    border: 1px solid #800040;
+    border-radius: 9px;
+    font-family: inherit;
+    padding: 0 18px;
+
+    &:hover {
+        background-color: #f7e8ef;
+    }
+}

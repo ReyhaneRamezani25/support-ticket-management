@@ -13,10 +13,11 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { concatMap } from 'rxjs';
+import {RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-ticket-details',
-  imports: [TicketPriorityLabelPipe,TicketStatusLabelPipe,PersianShortDatePipe,TicketMessages,MatButtonModule,MatFormFieldModule,MatSelectModule],
+  imports: [TicketPriorityLabelPipe,TicketStatusLabelPipe,PersianShortDatePipe,TicketMessages,MatButtonModule,MatFormFieldModule,MatSelectModule,RouterLink],
   templateUrl: './ticket-details.html',
   styleUrl: './ticket-details.scss',
 })
