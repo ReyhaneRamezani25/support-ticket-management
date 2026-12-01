@@ -2,6 +2,10 @@
 
     <div class="users-header">
         <h2>مدیریت کاربران</h2>
+        <mat-form-field appearance="outline">
+            <input matInput #searchInput [value]="searchValue()" (input)="onSearchChange(searchInput.value)" placeholder="نام، ایمیل یا نقش">
+
+        </mat-form-field>
     </div>
 
     @if(successMessage){
@@ -24,11 +28,11 @@
         </div>
 
     }
-    @else if(users.length > 0){
+    @else if(filteredUsers().length > 0){
 
         <div class="table-wrapper">
 
-            <table mat-table [dataSource]="users">
+            <table mat-table [dataSource]="filteredUsers()">
 
                 <ng-container matColumnDef="fullName">
 

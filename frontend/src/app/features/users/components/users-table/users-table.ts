@@ -1,4 +1,4 @@
-import { Component,inject,OnInit } from '@angular/core';
+import { Component,computed,inject,OnInit,signal } from '@angular/core';
 import { IUser,IDeleteUserResponse } from '../../../../shared/models/user.model';
 import { User } from '../../services/user';
 import { MatTableModule } from '@angular/material/table';
@@ -8,9 +8,11 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { DeleteUserModal } from '../delete-user-modal/delete-user-modal';
 import { DetailUserModal } from '../detail-user-modal/detail-user-modal';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
 @Component({
   selector: 'app-users-table',
-  imports: [MatTableModule,MatButtonModule,MatIconModule,MatDialogModule,MatProgressSpinnerModule],
+  imports: [MatTableModule,MatButtonModule,MatIconModule,MatDialogModule,MatProgressSpinnerModule,MatInputModule,MatFormFieldModule],
   templateUrl: './users-table.html',
   styleUrl: './users-table.scss',
 })
@@ -19,7 +21,20 @@ export class UsersTable implements OnInit {
   private _dialog = inject(MatDialog);
   private _dialogDetail = inject(MatDialog);
 
-  users:IUser[] = [];
+  users = signal<IUser[]>([]);
+  searchValue = signal<string>('');
+
+  filteredUsers = computed<IUser[]>(()=>{
+    const users = this.users();
+    const search = this.searchValue().trim().toLowerCase();
+
+    if(!search){
+      return users;
+    }
+
+    return users.filter(u=>u.fullName.toLowerCase().includes(search)|| u.email.toLowerCase().includes(search)
+    || u.role.toLocaleLowerCase().includes(search) || this.getRoleLabel(u.role).includes(search));
+  })
 
   displayedColumns: string[] = [
     'fullName',
@@ -46,7 +61,7 @@ export class UsersTable implements OnInit {
 
     this._user.getUsers().subscribe({
       next:(response)=>{
-        this.users = response;
+        this.users.set(response);
         this.isLoading = false;
       },
       error:(err)=>{
@@ -54,6 +69,10 @@ export class UsersTable implements OnInit {
         this.isLoading = false;
       }
     })
+  }
+
+  onSearchChange(value:string):void{
+    this.searchValue.set(value);
   }
 
    getRoleLabel(role: IUser['role']): string {
