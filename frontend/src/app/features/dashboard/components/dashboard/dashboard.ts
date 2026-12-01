@@ -11,9 +11,11 @@ import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { AddUserModal } from '../../../users/components/add-user-modal/add-user-modal';
 import { UsersTable } from '../../../users/components/users-table/users-table';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
 @Component({
   selector: 'app-dashboard',
-  imports: [TicketFilter,MatButtonModule,TicketList,RouterLink,UsersTable],
+  imports: [TicketFilter,MatButtonModule,TicketList,RouterLink,UsersTable,MatFormFieldModule,MatSelectModule],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })
@@ -26,6 +28,7 @@ export class Dashboard implements OnInit {
   currentUser = this._auth.getCurrentUser();
   filterOptions : ITicketFilterOption[] = [];
   selectedFilter : string = 'all';
+  selectedPriority: string = 'all';
   allTickets: ITicket[] = [];
   filteredTickets: ITicket[] = [];
   isLoading = false;
@@ -79,6 +82,20 @@ export class Dashboard implements OnInit {
     this.selectedFilter = value;
     this.applyFilter();
   }
+
+  onPriorityChange(value: string): void {
+    this.selectedPriority = value;
+  }
+
+  get displayedTickets():ITicket[]{
+    if(this.selectedPriority==='all'){
+      return this.filteredTickets;
+    }
+
+    return this.filteredTickets.filter(t=> t.priority===this.selectedPriority);
+
+  }
+
 
   loadTickets(){
     this.isLoading = true;

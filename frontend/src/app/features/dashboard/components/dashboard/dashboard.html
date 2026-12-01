@@ -16,6 +16,19 @@
     </div>
     <app-ticket-filter [options]="filterOptions" [selectedValue]="selectedFilter" (filterChange)="onFiterChange($event)" >
     </app-ticket-filter>
+    @if(!(currentUser?.role === 'admin' && selectedFilter === 'users')){
+         <div class="priority-filter-container" dir="rtl">
+            <mat-form-field  appearance="outline">
+                <mat-label>فیلتر بر اساس اولویت</mat-label>
+                <mat-select [value]="selectedPriority" (selectionChange)="onPriorityChange($event.value)">
+                    <mat-option value="all">همه اولویت ها</mat-option>
+                    <mat-option value="High">اولویت بالا</mat-option>
+                    <mat-option value="Medium">اولویت متوسط</mat-option>
+                    <mat-option value="Low">اولویت پایین</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+    }
      @if (currentUser?.role === 'admin' && selectedFilter === 'users') {<app-users-table/>}
      @else{
         @if (isLoading) {
@@ -30,7 +43,7 @@
         }
         @if (!isLoading && !errorMessage) {
             <app-ticket-list
-                [tickets]="filteredTickets"  (ticketSelected)="onTicketSelected($event)">
+                [tickets]="displayedTickets"  (ticketSelected)="onTicketSelected($event)">
             </app-ticket-list>
         }
     }

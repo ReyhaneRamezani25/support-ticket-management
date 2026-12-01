@@ -32,3 +32,15 @@
         margin-left: 8px;
     }
 }
+
+.priority-filter-container {
+    display: flex;
+    justify-content: flex-start;
+    direction: rtl;
+    margin-right: 20px;
+
+    mat-form-field {
+        width: 220px;
+        font-family: inherit;
+    }
+}
