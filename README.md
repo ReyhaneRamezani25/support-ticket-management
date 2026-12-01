@@ -83,4 +83,7 @@ http://127.0.0.1:8000/docs
 پس از ورود موفق به سامانه، امکانات داشبورد بر اساس نقش و سطح دسترسی کاربر نمایش داده می شود.
 
 صفحه لاگین به این صورت است و Validator هایی برای فیلد ایمیل و پسورد در نظر گرفته شده است!
-<img width="1920" height="980" alt="Screenshot (4077)" src="https://github.com/user-attachments/assets/69f9925c-46d0-4f69-96df-2be96c3ed4f5" />
+<img width="1920" height="989" alt="Screenshot (4078)" src="https://github.com/user-attachments/assets/7cfcc0ae-d9fe-4397-b57b-6e4f3ee1bc76" />
+
+
+
