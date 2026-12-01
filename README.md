@@ -225,6 +225,28 @@ http://127.0.0.1:8000/docs
 
 <img width="1920" height="930" alt="Screenshot (4092)" src="https://github.com/user-attachments/assets/51ab692f-b555-4572-8dec-3f4b41c33d49" />
 
+### مشاهده جزئیات کاربران
+
+مدیر سیستم با کلیک روی دکمه مشاهده جزئیات در جدول کاربران می تواند اطلاعات هر کاربر را در یک پنجره جداگانه مشاهده کند.
+
+علاوه بر اطلاعات شخصی کاربر، آمار تیکت ها نیز بر اساس نقش کاربر نمایش داده می شود:
+
+- برای کاربر عادی، آمار تیکت های ثبت شده توسط او نمایش داده می شود.
+- برای کارشناس پشتیبانی، آمار تیکت های اختصاص یافته به او نمایش داده می شود.
+
+این آمار شامل تعداد کل تیکت ها و تعداد تیکت ها بر اساس وضعیت آن ها است.
+
+امکان مشاهده جزئیات تنها برای کاربران عادی و کارشناسان پشتیبانی در نظر گرفته شده است.
+
+<img width="1920" height="993" alt="Screenshot (4093)" src="https://github.com/user-attachments/assets/ad220afa-7d83-4597-82e9-484aed071adb" />
+
+<img width="1920" height="1000" alt="Screenshot (4094)" src="https://github.com/user-attachments/assets/7ec80ed9-ce0e-42c7-ab82-775c02456b7f" />
+
+<img width="1920" height="1016" alt="Screenshot (4095)" src="https://github.com/user-attachments/assets/e6ac5db0-c205-40a6-866e-490793205e81" />
+
+
+
+
 
 
 
