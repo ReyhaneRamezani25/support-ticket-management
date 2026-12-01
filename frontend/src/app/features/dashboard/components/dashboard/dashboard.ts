@@ -53,9 +53,9 @@ export class Dashboard implements OnInit {
     else if(this.currentUser?.role==='support_agent'){
       this.filterOptions = [
         { label: 'همه تیکت‌ ها', value: 'all' },
-        { label: 'تیکت‌ های باز', value: 'active' },
         { label: 'تیکت‌ های جدید', value: 'new' },
         { label: 'تیکت‌ های من', value: 'mine' },
+        { label: 'تیکت‌ های باز', value: 'active' },
         { label: 'در حال بررسی', value: 'In Progress' },
         { label: 'منتظر پاسخ کاربر', value: 'Waiting for User' },
         { label: 'حل‌ شده', value: 'Resolved' }
@@ -67,7 +67,7 @@ export class Dashboard implements OnInit {
         { label: 'همه تیکت‌ ها', value: 'all' },
         { label: 'تیکت‌ های باز', value: 'active' },
         { label: 'تیکت‌ های جدید', value: 'Open' },
-        { label: 'تخصیص‌ نیافته', value: 'unassigned' },
+        { label: 'تخصیص‌ یافته', value: 'assigned' },
         { label: 'در حال بررسی', value: 'In Progress' },
         { label: 'منتظر پاسخ', value: 'Waiting for User' },
         { label: 'حل‌ شده', value: 'Resolved' },
@@ -108,11 +108,17 @@ export class Dashboard implements OnInit {
        return;
     }
 
-    
     if(this.selectedFilter === 'active'){
-      this.filteredTickets = this.allTickets.filter(
-        ticket => ticket.status !== 'Resolved'
+      if(this.currentUser?.role==='support_agent'){
+        this.filteredTickets = this.allTickets.filter(
+          ticket => ticket.status!=='Resolved' && ticket.assigned_to_id === this.currentUser?.id
+        )
+      }
+      else{
+        this.filteredTickets = this.allTickets.filter(
+          ticket => ticket.status !== 'Resolved'
       );
+      }
       return;
     }
 
@@ -159,9 +165,9 @@ export class Dashboard implements OnInit {
       return;
     }
 
-    if (this.selectedFilter === 'unassigned') {
+    if (this.selectedFilter === 'assigned') {
       this.filteredTickets = this.allTickets.filter(
-        ticket => ticket.assigned_to_id === null
+        ticket => ticket.assigned_to_id !== null
       );
       return;
     }
