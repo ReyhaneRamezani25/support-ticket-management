@@ -279,6 +279,7 @@ http://127.0.0.1:8000/docs
 - امکان بستن تیکت با ارسال پیام یا بدون ارسال پیام
 
 
+<img width="1920" height="977" alt="Screenshot (4098)" src="https://github.com/user-attachments/assets/5f19247f-22c5-4b7b-a275-4fd010605ac7" />
 
 
 
