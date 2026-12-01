@@ -1,9 +1,8 @@
-
-import { Component,Input,Output,EventEmitter,inject } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
 import { ITicketMessage } from '../../../../shared/models/ticket-message.model';
 import { TicketStatus } from '../../../../shared/models/ticket.model';
 import { PersianShortDatePipe } from '../../../../shared/pipes/persian-short-date-pipe';
-import { FormBuilder,ReactiveFormsModule,Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
@@ -27,24 +26,49 @@ export class TicketMessages {
   @Input() isSending = false;
   @Input() replyErrorMessage = '';
 
-  @Output() replySubmitted = new EventEmitter<{message:string;status:TicketStatus}>();
+  @Output() replySubmitted = new EventEmitter<{
+    message: string;
+    status: TicketStatus
+  }>();
 
   replyForm = this._fb.nonNullable.group({
-    message: ['', [Validators.required,noWhitespaceValidator()]],
+    message: ['', [Validators.required, noWhitespaceValidator()]],
     status: ['In Progress' as TicketStatus, Validators.required]
   });
 
-  onSubmitReply():void{
-    if(this.replyForm.invalid || this.isSending){
-        this.replyForm.markAllAsTouched();
-        return;
+  get canResolveWithoutMessage(): boolean {
+    return this.canAgentReply &&
+      this.replyForm.controls.status.value === 'Resolved';
+  }
+
+  onStatusChange(status: TicketStatus): void {
+    const messageControl = this.replyForm.controls.message;
+
+    if (status === 'Resolved' && this.canAgentReply) {
+      messageControl.clearValidators();
+      messageControl.markAsUntouched();
+    }
+    else {
+      messageControl.setValidators([
+        Validators.required,
+        noWhitespaceValidator()
+      ]);
+    }
+
+    messageControl.updateValueAndValidity();
+  }
+
+  onSubmitReply(): void {
+    if (this.replyForm.invalid || this.isSending) {
+      this.replyForm.markAllAsTouched();
+      return;
     }
 
     const data = this.replyForm.getRawValue();
 
     this.replySubmitted.emit({
-        message: data.message.trim(),
-        status: data.status
+      message: data.message.trim(),
+      status: data.status
     });
   }
 }
