@@ -380,6 +380,48 @@ http://127.0.0.1:8000/docs
 
 <img width="1920" height="964" alt="Screenshot (4108)" src="https://github.com/user-attachments/assets/9b9608ea-fa23-45c9-8c64-c93623e748b9" />
 
+بعد از تخصیص این تیکت به کارشناس می توانیم ببینیم وضعیت آن تغییر کرده و چون کارشناس پیامی ارسال کرده و وضعیت در انتظار پاسخ کاربر را مشخص کرده این تیکت به این صورت نمایش داده می شود:
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/eb3f37bb-5b39-4f28-833d-77be54d308cf" />
+
+<img width="1920" height="903" alt="Screenshot (4110)" src="https://github.com/user-attachments/assets/38d3a8eb-079d-4bfb-983e-244a1fe9c37a" />
+
+<img width="1920" height="974" alt="Screenshot (4111)" src="https://github.com/user-attachments/assets/d5ae17c2-9f09-4410-80ee-715f1ff9d119" />
+
+در این عکس می توانیم ببینیم که کارشناس در صفحه خود پیام کاربر را دریافت کرده و بعد از ثبت گزینه حل شده این تیکت جزو حل شده ها قرار می گیرد:
+
+<img width="1920" height="980" alt="Screenshot (4112)" src="https://github.com/user-attachments/assets/241408db-6683-4ba4-bce7-6de77a78b3e1" />
+
+<img width="1920" height="961" alt="Screenshot (4113)" src="https://github.com/user-attachments/assets/1dd2d8c1-de66-4c24-83cd-0afc67fcb974" />
+
+
+## مفاهیم و قابلیت های Angular استفاده شده در پروژه
+
+در توسعه این سامانه از Angular 20 و مفاهیم زیر استفاده شده است:
+
+- **Routing:** مدیریت مسیرها و جابجایی میان صفحات مختلف سامانه.
+- **Route Guards:** کنترل دسترسی کاربران به مسیرها بر اساس وضعیت احراز هویت و نقش کاربری.
+- **HTTP Interceptor:** مدیریت ارسال توکن احراز هویت همراه درخواست های HTTP.
+- **Dependency Injection:** تزریق وابستگی ها با استفاده از تابع `inject()`.
+- **Services:** جداسازی منطق ارتباط با API و مدیریت داده های مشترک میان کامپوننت ها.
+- **Reactive Forms:** مدیریت فرم های ورود، ثبت تیکت، افزودن کاربر، تغییر رمز عبور و ارسال پیام.
+- **Custom Validators:** تعریف اعتبارسنجی های اختصاصی متناسب با نیاز فرم ها.
+- **Input & Output:** برقراری ارتباط و انتقال داده میان کامپوننت های والد و فرزند.
+- **Signals:** مدیریت واکنشی داده ها و وضعیت فیلترهای داشبورد.
+- **Computed:** محاسبه خودکار نتایج فیلتر تیکت ها و جستجوی کاربران بر اساس تغییر داده ها.
+- **RxJS & Observables:** مدیریت درخواست های ناهمزمان و ارتباط با بک اند.
+- **Custom Pipes:** نمایش فارسی وضعیت تیکت ها، اولویت ها، نقش کاربران و تاریخ ها.
+- **Control Flow:** استفاده از ساختارهای `@if` و `@for` برای نمایش شرطی و تکرار عناصر.
+- **Angular Material:** استفاده از کامپوننت هایی مانند Dialog، Table، Select، Input، Button و Progress Spinner.
+- **Session Storage:** نگهداری توکن و اطلاعات کاربر در طول نشست کاربری.
+- **TypeScript Interfaces:** تعریف مدل داده ها و مشخص کردن ساختار درخواست ها و پاسخ های API.
+- **SCSS:** طراحی و استایل دهی صفحات و کامپوننت های سامانه.
+
+
+
+
+
+
 
 
 
