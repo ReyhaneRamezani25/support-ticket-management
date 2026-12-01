@@ -2,7 +2,7 @@
     <h2 mat-dialog-title>اطلاعات کاربر</h2>
     <mat-dialog-content>
         <div class="user-info">
-            <mat-label>مشخصات کاربر</mat-label>
+            <label class="section-label">مشخصات کاربر</label>
             <div class="user-info-row">
                 <span>نام و نام خانوادگی :</span>
                 <strong>{{user.fullName}}</strong>
@@ -18,7 +18,7 @@
             <mat-divider></mat-divider>
             @if(user.role!=='admin'){
                 <div class="user-stats">
-                    <mat-label>آمار تیکت ها</mat-label>
+                    <label class="section-label">آمار تیکت ها</label>
                     <div class="ticket-info-row">
                         <span>تعداد کل تیکت ها :</span>
                         <strong>{{allTicketNum}}</strong>

@@ -13,9 +13,18 @@
         </div>
         @if(!showChangePasswordForm){
         <div class="profile-info">
-            <p><strong>نام و نام خانوادگی:</strong>{{ currentUser?.fullName }}</p>
-            <p><strong>ایمیل:</strong>{{ currentUser?.email }}</p>
-            <p><strong>نقش:</strong>{{ currentUser?.role }}</p>
+            <p>
+                <strong>نام و نام خانوادگی:</strong>
+                <span>{{ currentUser?.fullName }}</span>
+            </p>
+            <p>
+                <strong>ایمیل:</strong>
+                <span>{{ currentUser?.email }}</span>
+            </p>
+            <p>
+                <strong>نقش:</strong>
+                <span>{{ currentUser?.role }}</span>
+            </p>
         </div>
         <div class="buttons">
             <button type="button" class="change-password-btn" (click)="openChangePasswordForm()">تغییر رمز عبور</button>
