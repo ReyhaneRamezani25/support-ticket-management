@@ -135,7 +135,8 @@ export class UsersTable implements OnInit {
         this.successMessage = response.message || 'کاربر با موفقیت حذف شد.';
         this.userToDelete = null;
         this.isDeletingUserId = null;
-        this.loadUsers();
+        this.users.update(users =>
+        users.filter(u => u.id !== user.id))
       },
       error:(err)=>{
         this.errorMessage = err.error?.detail || 'خطا در حذف کاربر';
