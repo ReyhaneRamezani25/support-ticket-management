@@ -94,7 +94,7 @@
         <div class="ticket-details-info">
             <p>شماره تیکت: {{ticket.id}}</p>
             <p>اولویت: {{ticket.priority | ticketPriorityLabel}}</p>
-            <p>ثبت‌کننده: {{ticket.created_by.fullName}}</p>
+            <p>ثبت‌ کننده: {{ticket.created_by.fullName}}</p>
             <p>کارشناس: {{ticket.assigned_to?.fullName || 'تخصیص داده نشده'}}</p>
             <p>تاریخ ثبت: {{ticket.created_at | persianShortDate}}</p>
             <p>آخرین بروزرسانی: {{ticket.updated_at | persianShortDate}}</p>

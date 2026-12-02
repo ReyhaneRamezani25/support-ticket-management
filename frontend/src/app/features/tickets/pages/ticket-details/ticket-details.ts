@@ -68,7 +68,7 @@ export class TicketDetails implements OnInit {
         this.isLoading = false;
         this.loadMessages(ticketId);
 
-        if (this.canAdminAssign) {
+        if(this.canAdminAssign) {
           this.loadSupportAgents();
         }
       },
@@ -101,7 +101,6 @@ export class TicketDetails implements OnInit {
 
   get canUserReply(): boolean {
     return this.currentUser?.role === 'employee'
-        && this.ticket?.created_by_id === this.currentUser?.id
         && this.ticket?.status === 'Waiting for User';
   }
 
@@ -111,11 +110,7 @@ export class TicketDetails implements OnInit {
   }
 
   claimTicket(): void {
-    if (
-      !this.ticket ||
-      this.ticket.assigned_to_id !== null ||
-      this.currentUser?.role !== 'support_agent'
-    ) {
+    if (!this.ticket || this.ticket.assigned_to_id !== null || this.currentUser?.role !== 'support_agent') {
       return;
     }
 
@@ -135,11 +130,7 @@ export class TicketDetails implements OnInit {
   }
 
   onReplySubmitted(data: { message: string; status: TicketStatus }): void {
-    if (
-      !this.ticket ||
-      this.isSending ||
-      (!this.canAgentReply && !this.canUserReply)
-    ) {
+    if(!this.ticket || this.isSending || (!this.canAgentReply && !this.canUserReply)) {
       return;
     }
 
@@ -149,12 +140,9 @@ export class TicketDetails implements OnInit {
     this.isSending = true;
     this.replyErrorMessage = '';
 
-    const resolveWithoutMessage =
-      isAgent &&
-      data.status === 'Resolved' &&
-      !data.message.trim();
+    const resolveWithoutMessage = isAgent && data.status === 'Resolved' && !data.message.trim();
 
-    const request$ = resolveWithoutMessage
+    const request = resolveWithoutMessage
       ? this._ticket.updateTicketStatus(ticketId, {
           status: 'Resolved'
         })
@@ -172,7 +160,7 @@ export class TicketDetails implements OnInit {
           })
         );
 
-    request$.subscribe({
+    request.subscribe({
       next: (response) => {
         this.ticket = response;
         this.isSending = false;
@@ -215,12 +203,7 @@ export class TicketDetails implements OnInit {
   }
 
   assignTicketToAgent(): void {
-    if (
-      !this.ticket ||
-      !this.canAdminAssign ||
-      this.selectedAgentId === null ||
-      this.isAssigning
-    ) {
+    if (!this.ticket || !this.canAdminAssign || this.selectedAgentId === null || this.isAssigning) {
       return;
     }
 
