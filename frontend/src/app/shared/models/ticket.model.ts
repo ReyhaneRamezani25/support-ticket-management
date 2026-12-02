@@ -1,4 +1,3 @@
-
 export type TicketPriority = 'Low' | 'Medium' | 'High';
 
 export type TicketStatus =
