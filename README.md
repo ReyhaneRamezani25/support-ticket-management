@@ -66,7 +66,6 @@ http://127.0.0.1:8000/docs
   {"name":"آوا شریعتی","email":"ava.shariati@example.com","password":"Ava@Support53","role":"support_agent"},
   {"name":"پارسا نیک نام","email":"parsa.niknam@example.com","password":"Parsa!Agent64","role":"support_agent"},
   {"name":"درسا کمالی","email":"dorsa.kamali@example.com","password":"Dorsa#Care75","role":"support_agent"},
-  {"name":"سامان رنجبر","email":"saman.ranjbar@example.com","password":"Saman@Help86","role":"support_agent"},
   {"name":"رها اعتمادی","email":"raha.etemadi@example.com","password":"Raha@Work11","role":"employee"},
   {"name":"مهدی یگانه","email":"mahdi.yeganeh@example.com","password":"Mahdi#Work22","role":"employee"},
   {"name":"الینا مرادی","email":"elina.moradi@example.com","password":"Elina@Office33","role":"employee"},
