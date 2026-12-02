@@ -9,8 +9,8 @@ export class HttpClientBase {
   private _http = inject(HttpClient);
   private baseUrl = 'http://127.0.0.1:8000';
 
-  get<T>(endPoint: string): Observable<T> {
-    return this._http.get<T>(`${this.baseUrl}/${endPoint}`);
+  get<TResponse>(endPoint: string): Observable<TResponse> {
+    return this._http.get<TResponse>(`${this.baseUrl}/${endPoint}`);
   }
 
   post<TResponse, TBody>(endpoint: string,body: TBody): Observable<TResponse> {
