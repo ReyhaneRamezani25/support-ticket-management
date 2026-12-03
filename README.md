@@ -343,7 +343,8 @@ http://127.0.0.1:8000/docs
 
 همان طور که مشاهده می شود چون همچنان وضعیت تیکت در حال بررسی است و در انتظار پاسخ کاربر نیست ، کاربر نمی تواند پیامی ارسال کند و فقط پیام کارشناس را می بیند :
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/741c03b3-2c89-497a-83e3-619f78369f85" />
+<img width="1920" height="1007" alt="Screenshot (4104)" src="https://github.com/user-attachments/assets/1d270ac2-f1f6-49b2-af33-43e5d557ed91" />
+
 
 ### ثبت تیکت جدید
 
