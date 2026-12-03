@@ -3,10 +3,9 @@ import { Observable } from 'rxjs';
 import { ICreateTicketRequest,ITicket, IUpdateTicketStatusRequest } from '../../../shared/models/ticket.model';
 import { ITicketMessage,ISendTicketMessageRequest } from '../../../shared/models/ticket-message.model';
 import { IAssignTicketRequest } from '../../../shared/models/ticket.model';
-import { ITicketStats } from '../../../shared/models/ticket-stats.model';
 import { HttpClientBase } from '../../../core/services/http-client-base';
 import { ISupportAgent } from '../../../shared/models/support-agent.model';
-import { IUser, ICreateUserRequest } from '../../../shared/models/user.model';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -47,10 +46,6 @@ export class Ticket {
 
   getSupportAgents():Observable<ISupportAgent[]>{
     return this._http.get<ISupportAgent[]>('api/users/support-agents');
-  }
-
-  getDashboardStats():Observable<ITicketStats>{
-    return this._http.get<ITicketStats>('api/tickets/dashboard/stats');
   }
 
   getUserRelatedTickets(userId:number):Observable<ITicket[]>{
