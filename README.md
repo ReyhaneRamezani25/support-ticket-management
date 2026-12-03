@@ -385,7 +385,7 @@ http://127.0.0.1:8000/docs
 
 بعد از تخصیص این تیکت به کارشناس می توانیم ببینیم وضعیت آن تغییر کرده و چون کارشناس پیامی ارسال کرده و وضعیت در انتظار پاسخ کاربر را مشخص کرده این تیکت به این صورت نمایش داده می شود:
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/eb3f37bb-5b39-4f28-833d-77be54d308cf" />
+<img width="1920" height="994" alt="Screenshot (4109)" src="https://github.com/user-attachments/assets/cb101b55-d3c4-42e1-aed7-bdc865d2e52e" />
 
 <img width="1920" height="903" alt="Screenshot (4110)" src="https://github.com/user-attachments/assets/38d3a8eb-079d-4bfb-983e-244a1fe9c37a" />
 
